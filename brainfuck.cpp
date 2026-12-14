@@ -6,7 +6,7 @@ Brainfuck::Brainfuck(const string program)
 
     for (auto& instruction : program)
     {
-        if (!validate_instruction(instruction))
+        if (!is_valid(instruction))
         {
             program_.clear();
             return;
