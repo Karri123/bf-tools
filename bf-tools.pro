@@ -4,4 +4,8 @@ CONFIG -= app_bundle
 CONFIG -= qt
 
 SOURCES += \
+        brainfuck.cpp \
         main.cpp
+
+HEADERS += \
+    brainfuck.hh
