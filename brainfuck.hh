@@ -24,7 +24,7 @@ public:
     Brainfuck(const string program);
     ~Brainfuck();
 private:
-    bool validate_instruction(const char instruction);
+    bool is_valid(const char instruction);
     vector<Instruction> program_ = {};
 };
 
