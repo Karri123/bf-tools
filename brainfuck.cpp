@@ -1,4 +1,5 @@
 #include "brainfuck.hh"
+#include "config.hh"
 
 Brainfuck::Brainfuck(const string program)
 {
@@ -14,6 +15,8 @@ Brainfuck::Brainfuck(const string program)
 
         program_.push_back(static_cast<Instruction>(instruction));
     }
+
+    cells_ = vector<uint8_t>(CELL_COUNT, 0);
 }
 
 Brainfuck::~Brainfuck()

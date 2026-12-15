@@ -8,4 +8,5 @@ SOURCES += \
         main.cpp
 
 HEADERS += \
-    brainfuck.hh
+    brainfuck.hh \
+    config.hh

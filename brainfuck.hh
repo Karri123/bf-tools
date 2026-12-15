@@ -3,6 +3,8 @@
 
 #include <string>
 #include <vector>
+#include <cstdint>
+
 
 enum Instruction: char
 {
@@ -24,8 +26,10 @@ public:
     Brainfuck(const string program);
     ~Brainfuck();
 private:
-    bool is_valid(const char instruction);
     vector<Instruction> program_ = {};
+    vector<uint8_t> cells_ = {};
+
+    bool is_valid(const char instruction);
 };
 
 #endif // BRAINFUCK_HH
