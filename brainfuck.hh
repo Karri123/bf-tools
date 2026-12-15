@@ -16,7 +16,7 @@ enum Instruction: char
     Output      = '.',
     Input       = ',',
     LoopStart   = '[',
-    LoopEnd     = ']'
+    LoopEnd     = ']',
 };
 
 using namespace std;
@@ -30,6 +30,10 @@ protected:
     void output(ostream &out);
     void cell_decrement();
     void cell_increment();
+    bool program_decrement();
+    bool program_increment();
+    Instruction get_instruction();
+
 private:
     vector<Instruction> program_ = {};
     vector<uint8_t> cells_ = {};
