@@ -24,6 +24,11 @@ Brainfuck::~Brainfuck()
 
 }
 
+void Brainfuck::output(ostream &output)
+{
+    output << cells_.at(cell_ptr_);
+}
+
 bool Brainfuck::is_valid(const char instruction)
 {
     switch (static_cast<Instruction>(instruction))

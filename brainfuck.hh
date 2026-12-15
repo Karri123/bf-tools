@@ -4,6 +4,7 @@
 #include <string>
 #include <vector>
 #include <cstdint>
+#include <iostream>
 
 
 enum Instruction: char
@@ -25,9 +26,13 @@ class Brainfuck
 public:
     Brainfuck(const string program);
     ~Brainfuck();
+protected:
+    void output(ostream &out);
 private:
     vector<Instruction> program_ = {};
     vector<uint8_t> cells_ = {};
+    size_t cell_ptr_ = 0;
+    size_t program_ptr_ = 0;
 
     bool is_valid(const char instruction);
 };
