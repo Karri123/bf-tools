@@ -44,10 +44,7 @@ void Brainfuck::move_left()
 
 void Brainfuck::move_right()
 {
-    if (cell_ptr_ < 0)
-    {
-        cell_ptr_ = (cell_ptr_ + 1) % CELL_COUNT;
-    }
+    cell_ptr_ = (cell_ptr_ + 1) % CELL_COUNT;
 }
 
 void Brainfuck::input(istream& in)
@@ -59,6 +56,42 @@ void Brainfuck::input(istream& in)
 void Brainfuck::output(ostream& output)
 {
     output << cells_.at(cell_ptr_);
+}
+
+void Brainfuck::loop_start()
+{
+    if (cells_.at(cell_ptr_) != 0)
+        return;
+
+    int depth = 1;
+
+    while (depth > 0)
+    {
+        Instruction instruction = program_.at(++program_ptr_);
+
+        if (instruction == LoopStart)
+            depth++;
+        else if (instruction == LoopEnd)
+            depth--;
+    }
+}
+
+void Brainfuck::loop_end()
+{
+    if (cells_.at(cell_ptr_) == 0)
+        return;
+
+    int depth = 1;
+
+    while (depth > 0)
+    {
+        Instruction instruction = program_.at(--program_ptr_);
+
+        if (instruction == LoopStart)
+            depth--;
+        else if (instruction == LoopEnd)
+            depth++;
+    }
 }
 
 bool Brainfuck::is_valid(const char instruction)
@@ -76,6 +109,50 @@ bool Brainfuck::is_valid(const char instruction)
             return true;
         default:
             return false;
+    }
+}
+
+void Brainfuck::handle_instruction(Instruction instruction,
+                                   istream& in,
+                                   ostream& out
+                                   )
+{
+    switch (instruction)
+    {
+    case Instruction::MoveRight:
+        move_right();
+        break;
+    case Instruction::MoveLeft:
+        move_left();
+        break;
+    case Instruction::Increment:
+        cell_increment();
+        break;
+    case Instruction::Decrement:
+        cell_decrement();
+        break;
+    case Instruction::Output:
+        output(out);
+        break;
+    case Instruction::Input:
+        input(in);
+        break;
+    case Instruction::LoopStart:
+        loop_start();
+        break;
+    case Instruction::LoopEnd:
+        loop_end();
+        break;
+    }
+}
+
+void Brainfuck::run(istream& in, ostream& out)
+{
+    while (program_ptr_ < program_.size())
+    {
+        Instruction instruction = program_.at(program_ptr_);
+        handle_instruction(instruction, in, out);
+        program_ptr_++;
     }
 }
 
