@@ -44,28 +44,6 @@ void Brainfuck::output(ostream &output)
     output << cells_.at(cell_ptr_);
 }
 
-bool Brainfuck::program_increment()
-{
-    if (program_ptr_ == program_.size() - 1)
-    {
-        return false;
-    }
-
-    program_ptr_++;
-    return true;
-}
-
-bool Brainfuck::program_decrement()
-{
-    if (program_ptr_ == 0)
-    {
-        return false;
-    }
-
-    program_ptr_--;
-    return true;
-}
-
 Instruction Brainfuck::get_instruction()
 {
     return program_.at(program_ptr_);

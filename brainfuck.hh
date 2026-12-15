@@ -30,8 +30,8 @@ protected:
     void output(ostream &out);
     void cell_decrement();
     void cell_increment();
-    bool program_decrement();
-    bool program_increment();
+    void move_left();
+    void move_right();
     Instruction get_instruction();
 
 private:
