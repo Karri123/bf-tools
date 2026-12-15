@@ -44,22 +44,21 @@ void Brainfuck::move_left()
 
 void Brainfuck::move_right()
 {
-    cell_ptr_--;
-
     if (cell_ptr_ < 0)
     {
         cell_ptr_ = (cell_ptr_ + 1) % CELL_COUNT;
     }
 }
 
-void Brainfuck::output(ostream &output)
+void Brainfuck::input(istream& in)
 {
-    output << cells_.at(cell_ptr_);
+    auto& cell = cells_.at(cell_ptr_);
+    cell = static_cast<uint8_t>(in.get());
 }
 
-Instruction Brainfuck::get_instruction()
+void Brainfuck::output(ostream& output)
 {
-    return program_.at(program_ptr_);
+    output << cells_.at(cell_ptr_);
 }
 
 bool Brainfuck::is_valid(const char instruction)
