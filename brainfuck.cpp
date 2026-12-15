@@ -37,7 +37,20 @@ void Brainfuck::cell_increment()
     cell++;
 }
 
+void Brainfuck::move_left()
+{
+    cell_ptr_ = (cell_ptr_ + CELL_COUNT - 1) % CELL_COUNT;
+}
 
+void Brainfuck::move_right()
+{
+    cell_ptr_--;
+
+    if (cell_ptr_ < 0)
+    {
+        cell_ptr_ = (cell_ptr_ + 1) % CELL_COUNT;
+    }
+}
 
 void Brainfuck::output(ostream &output)
 {
