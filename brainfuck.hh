@@ -28,6 +28,8 @@ public:
     ~Brainfuck();
 protected:
     void output(ostream &out);
+    void cell_decrement();
+    void cell_increment();
 private:
     vector<Instruction> program_ = {};
     vector<uint8_t> cells_ = {};

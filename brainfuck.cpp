@@ -24,6 +24,18 @@ Brainfuck::~Brainfuck()
 
 }
 
+void Brainfuck::cell_decrement()
+{
+    auto& cell = cells_.at(cell_ptr_);
+    cell--;
+}
+
+void Brainfuck::cell_increment()
+{
+    auto& cell = cells_.at(cell_ptr_);
+    cell++;
+}
+
 void Brainfuck::output(ostream &output)
 {
     output << cells_.at(cell_ptr_);
