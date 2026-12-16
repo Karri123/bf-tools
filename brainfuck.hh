@@ -5,21 +5,10 @@
 #include <vector>
 #include <cstdint>
 #include <iostream>
-
-
-enum Instruction: char
-{
-    MoveRight   = '>',
-    MoveLeft    = '<',
-    Increment   = '+',
-    Decrement   = '-',
-    Output      = '.',
-    Input       = ',',
-    LoopStart   = '[',
-    LoopEnd     = ']',
-};
+#include "instruction.hh"
 
 using namespace std;
+
 
 class Brainfuck
 {

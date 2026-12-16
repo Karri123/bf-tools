@@ -6,15 +6,17 @@ Brainfuck::Brainfuck(const string program)
 {
     program_.reserve(program.size());
 
-    for (auto& instruction : program)
+    for (auto& ch : program)
     {
-        if (!is_valid(instruction))
+
+        Instruction instruction = Instruction(ch);
+        if (instruction == NoInstruction)
         {
             program_.clear();
             return;
         }
 
-        program_.push_back(static_cast<Instruction>(instruction));
+        program_.push_back(instruction);
     }
 
     cells_ = vector<uint8_t>(CELL_COUNT, 0);
@@ -94,54 +96,39 @@ void Brainfuck::loop_end()
     }
 }
 
-bool Brainfuck::is_valid(const char instruction)
-{
-    switch (static_cast<Instruction>(instruction))
-    {
-        case Instruction::MoveRight:
-        case Instruction::MoveLeft:
-        case Instruction::Increment:
-        case Instruction::Decrement:
-        case Instruction::Output:
-        case Instruction::Input:
-        case Instruction::LoopStart:
-        case Instruction::LoopEnd:
-            return true;
-        default:
-            return false;
-    }
-}
-
 void Brainfuck::handle_instruction(Instruction instruction,
                                    istream& in,
                                    ostream& out
                                    )
 {
-    switch (instruction)
+    Instruction_type type = instruction.type();
+    switch (type)
     {
-    case Instruction::MoveRight:
+    case Instruction_type::MoveRight:
         move_right();
         break;
-    case Instruction::MoveLeft:
+    case Instruction_type::MoveLeft:
         move_left();
         break;
-    case Instruction::Increment:
+    case Instruction_type::Increment:
         cell_increment();
         break;
-    case Instruction::Decrement:
+    case Instruction_type::Decrement:
         cell_decrement();
         break;
-    case Instruction::Output:
+    case Instruction_type::Output:
         output(out);
         break;
-    case Instruction::Input:
+    case Instruction_type::Input:
         input(in);
         break;
-    case Instruction::LoopStart:
+    case Instruction_type::LoopStart:
         loop_start();
         break;
-    case Instruction::LoopEnd:
+    case Instruction_type::LoopEnd:
         loop_end();
+        break;
+    default:
         break;
     }
 }
