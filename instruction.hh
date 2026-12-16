@@ -20,10 +20,10 @@ public:
     Instruction(const char instruction);
     ~Instruction();
     Instruction_type get_type();
-    bool operator==(Instruction_type& instruction);
-    bool operator!=(Instruction_type& instruction);
-    bool operator==(Instruction& instruction);
-    bool operator!=(Instruction& instruction);
+    bool operator==(Instruction_type instruction);
+    bool operator!=(Instruction_type instruction);
+    bool operator==(Instruction instruction);
+    bool operator!=(Instruction instruction);
 private:
     Instruction_type instruction_ = NoInstruction;
 };

@@ -43,22 +43,22 @@ Instruction_type Instruction::get_type()
     return instruction_;
 }
 
-bool Instruction::operator==(Instruction_type& instruction)
+bool Instruction::operator==(Instruction_type instruction)
 {
     return instruction_ == instruction;
 }
 
-bool Instruction::operator!=(Instruction_type& instruction)
+bool Instruction::operator!=(Instruction_type instruction)
 {
     return instruction_ != instruction;
 }
 
-bool Instruction::operator==(Instruction& instruction)
+bool Instruction::operator==(Instruction instruction)
 {
     return instruction_ == instruction.get_type();
 }
 
-bool Instruction::operator!=(Instruction& instruction)
+bool Instruction::operator!=(Instruction instruction)
 {
     return instruction_ != instruction.get_type();
 }

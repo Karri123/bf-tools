@@ -101,7 +101,7 @@ void Brainfuck::handle_instruction(Instruction instruction,
                                    ostream& out
                                    )
 {
-    Instruction_type type = instruction.type();
+    Instruction_type type = instruction.get_type();
     switch (type)
     {
     case Instruction_type::MoveRight:
