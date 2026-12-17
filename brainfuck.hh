@@ -14,7 +14,7 @@ class Brainfuck
 {
 public:
     Brainfuck(const string program);
-    ~Brainfuck();
+    virtual ~Brainfuck();
     void run(istream& in, ostream& out);
 protected:
     void output(ostream& out);
