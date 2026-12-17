@@ -14,6 +14,7 @@ public:
 private:
     string make_program_string(shared_ptr<string> program);
     bool write_to_file(string temp_path, shared_ptr<string> program);
+    bool gcc_exists();
     shared_ptr<Brainfuck> program_ = nullptr;
 };
 

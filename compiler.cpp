@@ -1,5 +1,6 @@
 #include "compiler.hh"
 #include <fstream>
+#include <cstdlib>
 
 
 Compiler::Compiler(shared_ptr<Brainfuck> program)
@@ -14,6 +15,21 @@ Compiler::~Compiler()
 
 bool Compiler::compile(string path)
 {
+    if (!gcc_exists())
+    {
+        return false;
+    }
+
+    return false;
+}
+
+bool Compiler::gcc_exists()
+{
+    if (system("gcc --version") == 0)
+    {
+        return true;
+    }
+
     return false;
 }
 
