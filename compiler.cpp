@@ -20,7 +20,7 @@ bool Compiler::compile(string path)
         return false;
     }
 
-    return false;
+    return true;
 }
 
 bool Compiler::gcc_exists()
