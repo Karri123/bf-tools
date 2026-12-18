@@ -1,7 +1,6 @@
 #ifndef BRAINFUCK_HH
 #define BRAINFUCK_HH
 
-
 #include <string>
 #include <vector>
 
@@ -29,9 +28,10 @@ public:
     virtual ~Brainfuck();
     bool read_from_file(string path);
     bool read_from_string(string program);
+    bool is_empty();
     vector<Instruction> get_program();
 private:
-    bool is_valid(Instruction instruction);
+    bool is_valid(char instruction);
     vector<Instruction> program_ = {};
 };
 
