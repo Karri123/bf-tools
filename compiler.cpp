@@ -3,9 +3,9 @@
 #include <cstdlib>
 
 
-Compiler::Compiler(shared_ptr<Brainfuck> program)
+Compiler::Compiler(Brainfuck program)
 {
-    program_ = program;
+    program_ = make_shared<Brainfuck>(program);
 }
 
 Compiler::~Compiler()
@@ -25,6 +25,8 @@ bool Compiler::compile(string path)
 
 bool Compiler::gcc_exists()
 {
+    // Does not check if the version if 0
+    // but if the command was ran at all
     if (system("gcc --version") == 0)
     {
         return true;

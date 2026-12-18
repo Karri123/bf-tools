@@ -8,7 +8,7 @@
 class Compiler
 {
 public:
-    Compiler(shared_ptr<Brainfuck> program);
+    Compiler(Brainfuck program);
     virtual ~Compiler();
     bool compile(string path);
 private:

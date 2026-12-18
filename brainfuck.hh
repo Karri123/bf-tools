@@ -15,8 +15,9 @@ class Brainfuck
 public:
     Brainfuck(const string program);
     virtual ~Brainfuck();
-    void run(istream& in, ostream& out);
-protected:
+    bool run(istream& in, ostream& out);
+    void reset();
+private:
     void output(ostream& out);
     void input(istream& in);
     void cell_decrement();
@@ -25,13 +26,13 @@ protected:
     void move_right();
     void loop_start();
     void loop_end();
-private:
+
+    void handle_instruction(Instruction instruction, istream& in, ostream& out);
+    bool is_valid(const char instruction);
     vector<Instruction> program_ = {};
     vector<uint8_t> cells_ = {};
     size_t cell_ptr_ = 0;
     size_t program_ptr_ = 0;
-    void handle_instruction(Instruction instruction, istream& in, ostream& out);
-    bool is_valid(const char instruction);
 };
 
 #endif // BRAINFUCK_HH

@@ -19,7 +19,7 @@ Brainfuck::Brainfuck(const string program)
         program_.push_back(instruction);
     }
 
-    cells_ = vector<uint8_t>(CELL_COUNT, 0);
+    reset();
 }
 
 Brainfuck::~Brainfuck()
@@ -133,14 +133,24 @@ void Brainfuck::handle_instruction(Instruction instruction,
     }
 }
 
-void Brainfuck::run(istream& in, ostream& out)
+void Brainfuck::reset()
 {
-    while (program_ptr_ < program_.size())
+    cells_ = vector<uint8_t>(CELL_COUNT, 0);
+    cell_ptr_ = 0;
+    program_ptr_ = 0;
+}
+
+bool Brainfuck::run(istream& in, ostream& out)
+{
+    if (program_ptr_ < program_.size())
     {
         Instruction instruction = program_.at(program_ptr_);
         handle_instruction(instruction, in, out);
         program_ptr_++;
+        return true;
     }
+
+    return false;
 }
 
 

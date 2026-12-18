@@ -7,10 +7,12 @@ SOURCES += \
         brainfuck.cpp \
         compiler.cpp \
         instruction.cpp \
+        interpreter.cpp \
         main.cpp
 
 HEADERS += \
     brainfuck.hh \
     compiler.hh \
     config.hh \
-    instruction.hh
+    instruction.hh \
+    interpreter.hh
