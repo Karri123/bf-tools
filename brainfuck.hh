@@ -20,6 +20,7 @@ enum Instruction: char
 };
 
 const string INSTRUCTION_SET = ".,+-<>[]";
+constexpr int CELL_COUNT = 30000;
 
 class Brainfuck
 {
