@@ -18,6 +18,7 @@ bool Brainfuck::is_valid(char instruction)
 
 bool Brainfuck::read_from_string(string program)
 {
+    program_ = {};
     for (auto& ch : program)
     {
         if (!is_valid(ch))
