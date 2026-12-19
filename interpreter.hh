@@ -2,13 +2,14 @@
 #define INTERPRETER_HH
 
 #include "processor.hh"
-#include <memory>
+
 
 class Interpreter
 {
 public:
-    Interpreter(Brainfuck program);
+    Interpreter();
     virtual ~Interpreter();
+    void load(Brainfuck program);
     void run(istream& in, ostream& out);
 private:
     Processor processor_ = Processor();

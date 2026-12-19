@@ -1,13 +1,18 @@
 #include "interpreter.hh"
 
-Interpreter::Interpreter(Brainfuck program)
+Interpreter::Interpreter()
 {
-    processor_.load(program);
+
 }
 
 Interpreter::~Interpreter()
 {
 
+}
+
+void Interpreter::load(Brainfuck program)
+{
+    processor_.load(program);
 }
 
 void Interpreter::run(istream& in, ostream& out)
