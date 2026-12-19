@@ -2,12 +2,14 @@
 #define COMPILER_HH
 
 #include <vector>
-#include <cstdlib>
 #include <memory>
 #include "brainfuck.hh"
+#include <string>
 
 
 using namespace std;
+
+const string GCC_COMPILE_COMMAND = "gcc -o ";
 
 class Compiler
 {

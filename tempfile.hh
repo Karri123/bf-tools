@@ -4,6 +4,7 @@
 
 #include <fstream>
 #include <string>
+#include <memory>
 
 
 using namespace std;
@@ -15,7 +16,8 @@ class Tempfile
 public:
     Tempfile();
     virtual ~Tempfile();
-    bool write(string data);
+    bool write(shared_ptr<string> data);
+    string get_filepath();
 private:
     ofstream file_;
     string filepath_;

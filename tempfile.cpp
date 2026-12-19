@@ -8,8 +8,7 @@ Tempfile::Tempfile()
     // Not how a temp file should be made but we
     // rock with this
     string timestamp = to_string(time(nullptr));
-    string filepath_ = TEMP_FILE_FORMAT + timestamp;
-    file_.open(filepath_);
+    filepath_ = TEMP_FILE_FORMAT + timestamp;
 }
 
 Tempfile::~Tempfile()
@@ -17,7 +16,12 @@ Tempfile::~Tempfile()
     filesystem::remove(filepath_);
 }
 
-bool Tempfile::write(string data)
+string Tempfile::get_filepath()
+{
+    return filepath_;
+}
+
+bool Tempfile::write(shared_ptr<string> data)
 {
     file_.open(filepath_);
 
@@ -26,7 +30,7 @@ bool Tempfile::write(string data)
         return false;
     }
 
-    file_ << data;
+    file_ << *data;
     file_.close();
 
     return true;
