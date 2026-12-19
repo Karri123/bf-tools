@@ -9,10 +9,12 @@ SOURCES += \
         compiler.cpp \
         interpreter.cpp \
         main.cpp \
-        processor.cpp
+        processor.cpp \
+        tempfile.cpp
 
 HEADERS += \
     brainfuck.hh \
     compiler.hh \
     interpreter.hh \
-    processor.hh
+    processor.hh \
+    tempfile.hh

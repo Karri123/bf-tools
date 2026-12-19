@@ -7,8 +7,6 @@
 #include "brainfuck.hh"
 
 
-const string TEMP_FILE_FORMAT = "/tmp/bf-tmp_XXXXXX";
-
 using namespace std;
 
 class Compiler
