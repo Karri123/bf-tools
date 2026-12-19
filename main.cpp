@@ -1,7 +1,7 @@
 #include <iostream>
 #include <string>
 #include "brainfuck.hh"
-#include "processor.hh"
+#include "interpreter.hh"
 
 
 
@@ -12,13 +12,8 @@ int main()
     Brainfuck program;
     string hello = "++++++++++[>+++++ +++++<-]>++++.---.+++++++..+++.>>>+++[>++++++++++<-]>++.<<<<++++++++.--------.+++.----- -.--------.>>++++++++++.";
     program.read_from_string(hello);
-    Processor processor;
-    processor.load(program);
-
-    while (processor.run(cin, cout))
-    {
-        continue;
-    }
+    Interpreter interpreter(program);
+    interpreter.run(cin, cout);
 
     return 0;
 }

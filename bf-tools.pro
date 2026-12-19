@@ -6,9 +6,11 @@ CONFIG -= qt
 
 SOURCES += \
         brainfuck.cpp \
+        interpreter.cpp \
         main.cpp \
         processor.cpp
 
 HEADERS += \
     brainfuck.hh \
+    interpreter.hh \
     processor.hh
