@@ -47,7 +47,7 @@ void input(size_t n)
 {
     for (size_t ii = 0; ii < n; ii++)
     {
-        scanf("%" SCNu8, &CELLS[DATA_POINTER]);
+        CELLS[DATA_POINTER] = (uint8_t)getchar();
     }
 }
 

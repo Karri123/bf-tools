@@ -11,14 +11,11 @@ using namespace std;
 int main()
 {
     Brainfuck program;
-    string hello = "++++++++++[>++++++++++<-]>++++.---.+++++++..+++.>>>+++[>++++++++++<-]>++.<<<<++++++++.--------.+++.----- -.--------.>>++++++++++.";
+    string hello = ",.";
     program.read_from_string(hello);
-    Compiler compiler;
-    compiler.load(program);
-    string path = "";
-    cout << "path: ";
-    getline(cin, path);
-    compiler.compile(path);
+    Interpreter inter;
+    inter.load(program);
+    inter.run(cin, cout);
 
     return 0;
 }
