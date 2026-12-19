@@ -13,6 +13,7 @@ SOURCES += \
         tempfile.cpp
 
 HEADERS += \
+    brainfuck-boilerplate.hh \
     brainfuck.hh \
     compiler.hh \
     interpreter.hh \
