@@ -3,6 +3,8 @@
 
 #include "brainfuck.hh"
 #include <cstdint>
+#include <optional>
+#include <iostream>
 
 class Processor
 {
@@ -11,8 +13,24 @@ public:
     virtual ~Processor();
     bool load(Brainfuck program);
     void reset();
-    void run();
+    bool run(istream& in, ostream& out);
+    size_t get_data_pointer() const;
+    size_t get_instruction_idx() const;
+    optional<Instruction> get_instruction(size_t idx) const;
+    uint8_t get_cell(size_t idx) const;
 private:
+    void handle_instruction(Instruction instruction,
+                            istream& in,
+                            ostream& out);
+    void output(ostream& out);
+    void input(istream& in);
+    void cell_decrement();
+    void cell_increment();
+    void move_left();
+    void move_right();
+    void loop_start();
+    void loop_end();
+
     vector<Instruction> program_ = {};
     vector<uint8_t> cells_ = {};
     size_t data_pointer_ = 0;
