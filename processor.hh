@@ -6,6 +6,14 @@
 #include <optional>
 #include <iostream>
 
+enum State
+{
+    Error,
+    Running,
+    Waiting,
+    Finished
+};
+
 class Processor
 {
 public:
@@ -13,7 +21,7 @@ public:
     virtual ~Processor();
     bool load(Brainfuck program);
     void reset();
-    bool run(istream& in, ostream& out);
+    State step(istream& in, ostream& out);
     size_t get_data_pointer() const;
     size_t get_instruction_idx() const;
     optional<Instruction> get_instruction(size_t idx) const;
@@ -35,6 +43,8 @@ private:
     vector<uint8_t> cells_ = {};
     size_t data_pointer_ = 0;
     size_t current_instruction_ = 0;
+
+    State state_ = Waiting;
 };
 
 #endif // PROCESSOR_HH

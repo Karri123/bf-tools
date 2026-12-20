@@ -5,13 +5,12 @@
 #include "compiler.hh"
 
 
-
 using namespace std;
 
 int main()
 {
     Brainfuck program;
-    string hello = ",.";
+    string hello = "++++++++[>++++[>++>+++>+++>+<<<<-]>+>+>->>+[<]<-]>>.>---.+++++++..+++.>>.<-.<.+++.------.--------.>>+.>++.";
     program.read_from_string(hello);
     Interpreter inter;
     inter.load(program);

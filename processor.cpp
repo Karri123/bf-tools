@@ -35,8 +35,10 @@ void Processor::move_right()
 
 void Processor::input(istream& in)
 {
+    state_ = Waiting;
     auto& cell = cells_.at(data_pointer_);
     cell = static_cast<uint8_t>(in.get());
+    state_ = Running;
 }
 
 void Processor::output(ostream& output)
@@ -117,17 +119,19 @@ void Processor::handle_instruction(Instruction instruction,
 }
 
 
-bool Processor::run(istream& in, ostream& out)
+State Processor::step(istream& in, ostream& out)
 {
     if (current_instruction_ >= program_.size())
     {
-        return false;
+        state_ = Finished;
+        return state_;
     }
 
     handle_instruction(program_.at(current_instruction_), in, out);
     current_instruction_++;
 
-    return true;
+    state_ = Running;
+    return state_;
 }
 
 bool Processor::load(Brainfuck program)
@@ -148,6 +152,7 @@ bool Processor::load(Brainfuck program)
 
 void Processor::reset()
 {
+    state_ = Waiting;
     program_.clear();
     data_pointer_ = 0;
     current_instruction_ = 0;

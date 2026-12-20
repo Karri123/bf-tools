@@ -17,7 +17,7 @@ void Interpreter::load(Brainfuck program)
 
 void Interpreter::run(istream& in, ostream& out)
 {
-    while (processor_.run(in, out))
+    while (processor_.step(in, out) != Finished)
     {
         continue;
     }
