@@ -7,6 +7,7 @@ CONFIG += qt
 
 SOURCES += \
         brainfuck.cpp \
+        codeeditor.cpp \
         compiler.cpp \
         interpreter.cpp \
         main.cpp \
@@ -17,8 +18,10 @@ SOURCES += \
 HEADERS += \
     brainfuck-boilerplate.hh \
     brainfuck.hh \
+    codeeditor.hh \
     compiler.hh \
     interpreter.hh \
+    linenumberarea.hh \
     mainwindow.hh \
     processor.hh \
     tempfile.hh
