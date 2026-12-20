@@ -3,6 +3,10 @@
 
 #include <QPainter>
 #include <QTextBlock>
+#include <QShortcut>
+
+
+using namespace std;
 
 CodeEditor::CodeEditor(QWidget *parent) : QPlainTextEdit(parent)
 {
@@ -14,6 +18,106 @@ CodeEditor::CodeEditor(QWidget *parent) : QPlainTextEdit(parent)
 
     updateLineNumberAreaWidth(0);
     highlightCurrentLine();
+
+    auto* open = new QShortcut(QKeySequence::Open, this);
+    connect(
+        open,
+        &QShortcut::activated,
+        this,
+        &CodeEditor::file_open
+        );
+
+    auto* save = new QShortcut(QKeySequence::Save, this);
+    save->setContext(Qt::WidgetShortcut);
+    connect(
+        save,
+        &QShortcut::activated,
+        this,
+        &CodeEditor::file_save
+        );
+
+    connect(
+        this,
+        &QPlainTextEdit::textChanged,
+        this,
+        &CodeEditor::on_text_changed
+        );
+}
+
+void CodeEditor::set_saved(bool saved)
+{
+    is_saved_ = saved;
+}
+
+void CodeEditor::on_text_changed()
+{
+    QString text = toPlainText();
+    set_saved(false);
+}
+
+bool CodeEditor::file_save()
+{
+    QFile file(filepath_);
+    if(!file.open(QIODevice::ReadWrite))
+    {
+        return false;
+    }
+
+    QString text = toPlainText();
+    QTextStream stream(&file);
+    stream << text;
+
+    set_saved(true);
+    return true;
+}
+
+bool CodeEditor::load_file(const QString& path)
+{
+    QFile file(path);
+
+    if (!file.open(QIODevice::ReadOnly | QIODevice::Text))
+    {
+        return false;
+    }
+
+    QTextStream stream(&file);
+    QString contents = stream.readAll();
+
+    if (stream.status() != QTextStream::Ok)
+    {
+        return false;
+    }
+
+    setPlainText(contents);
+    filepath_ = path;
+
+    document()->setModified(false);
+
+    return true;
+}
+
+void CodeEditor::file_open()
+{
+    QString path = QFileDialog::getOpenFileName(
+        this,
+        "Select Brainfuck program",
+        QString(),
+        "Brainfuck files (*.bf *.b);;All files (*)"
+        );
+
+    if (path.isEmpty())
+    {
+        return;
+    }
+
+    if (!load_file(path))
+    {
+        QMessageBox::warning(
+            this,
+            "Error",
+            "Could not open the selected file."
+            );
+    }
 }
 
 int CodeEditor::lineNumberAreaWidth()

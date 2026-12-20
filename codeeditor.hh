@@ -4,6 +4,8 @@
 #define CODEEDITOR_HH
 
 #include <QPlainTextEdit>
+#include <QFileDialog>
+#include <QMessageBox>
 
 
 class CodeEditor : public QPlainTextEdit
@@ -20,12 +22,19 @@ protected:
     void resizeEvent(QResizeEvent *event) Q_DECL_OVERRIDE;
 
 private slots:
+    void on_text_changed();
+    void set_saved(bool saved);
+    bool file_save();
+    void file_open();
+    bool load_file(const QString& path);
     void updateLineNumberAreaWidth(int newBlockCount);
     void highlightCurrentLine();
     void updateLineNumberArea(const QRect &, int);
 
 private:
+    bool is_saved_ = true;
     QWidget *lineNumberArea;
+    QString filepath_;
 };
 
 
