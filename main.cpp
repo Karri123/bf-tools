@@ -1,3 +1,5 @@
+#include "mainwindow.hh"
+#include <QApplication>
 #include <iostream>
 #include <string>
 #include "brainfuck.hh"
@@ -7,8 +9,15 @@
 
 using namespace std;
 
-int main()
+int main(int argc, char** argv)
 {
+    QApplication a(argc, argv);
+    MainWindow w;
+    w.show();
+    return a.exec();
+
+    /*
+    // these are NOT actual tests
     Brainfuck program;
     string hello = "++++++++[>++++[>++>+++>+++>+<<<<-]>+>+>->>+[<]<-]>>.>---.+++++++..+++.>>.<-.<.+++.------.--------.>>+.>++.";
     program.read_from_string(hello);
@@ -26,7 +35,5 @@ int main()
     cout << "\n!!TESTING INTERPRETER!!" << endl;
     Interpreter interpreter;
     interpreter.load(program);
-    interpreter.run(cin, cout);
-
-    return 0;
+    interpreter.run(cin, cout);*/
 }

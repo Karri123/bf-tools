@@ -1,14 +1,16 @@
+QT += core gui widgets
 TEMPLATE = app
-CONFIG += console c++20
 CONFIG += c++20
+CONFIG += console c++20
 CONFIG -= app_bundle
-CONFIG -= qt
+CONFIG += qt
 
 SOURCES += \
         brainfuck.cpp \
         compiler.cpp \
         interpreter.cpp \
         main.cpp \
+        mainwindow.cpp \
         processor.cpp \
         tempfile.cpp
 
@@ -17,5 +19,9 @@ HEADERS += \
     brainfuck.hh \
     compiler.hh \
     interpreter.hh \
+    mainwindow.hh \
     processor.hh \
     tempfile.hh
+
+FORMS += \
+    mainwindow.ui
