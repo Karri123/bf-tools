@@ -3,6 +3,7 @@
 
 #include <string>
 #include <vector>
+#include <optional>
 
 
 using namespace std;
@@ -19,6 +20,13 @@ enum Instruction: char
     LoopEnd = ']'
 };
 
+typedef struct Operation
+{
+    Instruction type;
+    size_t idx;
+    optional<size_t> matching_bracket;
+} Operation;
+
 const string INSTRUCTION_SET = ".,+-<>[]";
 constexpr int CELL_COUNT = 30000;
 
@@ -27,13 +35,14 @@ class Brainfuck
 public:
     Brainfuck();
     virtual ~Brainfuck();
+    bool match_brackets();
     bool read_from_file(string path);
     bool read_from_string(string program);
     bool is_empty();
-    vector<Instruction> get_program();
+    vector<Operation> get_program();
 private:
     bool is_valid(char instruction);
-    vector<Instruction> program_ = {};
+    vector<Operation> program_ = {};
 };
 
 #endif // BRAINFUCK_HH

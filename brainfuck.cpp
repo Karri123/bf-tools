@@ -16,21 +16,84 @@ bool Brainfuck::is_valid(char instruction)
     return INSTRUCTION_SET.find(instruction) != string::npos;
 }
 
+bool Brainfuck::match_brackets()
+{
+    // This could be made much faster but
+    // it doesn't really matter right now
+    for (size_t idx = 0; idx < program_.size(); idx++)
+    {
+        Operation& operation = program_.at(idx);
+
+        if (operation.type != LoopStart)
+        {
+            continue;
+        }
+
+        if (operation.type == LoopEnd)
+        {
+            return false;
+        }
+
+        int depth = 0;
+        size_t matching = idx;
+
+        while (matching < program_.size())
+        {
+            Operation& match = program_.at(matching);
+            if (match.type == LoopStart)
+            {
+                depth++;
+            }
+            else if (match.type == LoopEnd)
+            {
+                depth--;
+            }
+
+            if (depth == 0)
+            {
+                operation.matching_bracket = matching;
+                match.matching_bracket = idx;
+                break;
+            }
+
+            if (depth < 0)
+            {
+                return false;
+            }
+
+            matching++;
+        }
+
+        if (depth != 0)
+        {
+            return false;
+        }
+    }
+
+    return true;
+}
+
 bool Brainfuck::read_from_string(string program)
 {
     program_ = {};
-    for (auto& ch : program)
+    int depth = 0;
+    for (size_t idx = 0; idx < program.size(); idx++)
     {
+        char ch = program.at(idx);
         if (!is_valid(ch))
         {
             continue;
         }
 
-        program_.push_back(static_cast<Instruction>(ch));
+        Operation operation;
+        operation.type = static_cast<Instruction>(ch);
+        operation.idx = idx;
+        program_.push_back(operation);
     }
 
-    if (program_.empty())
+    if (depth != 0 || !match_brackets())
     {
+        program_.clear();
         return false;
     }
 
@@ -63,7 +126,7 @@ bool Brainfuck::is_empty()
     return program_.empty();
 }
 
-vector<Instruction> Brainfuck::get_program()
+vector<Operation> Brainfuck::get_program()
 {
     return program_;
 }

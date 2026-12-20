@@ -46,48 +46,32 @@ void Processor::output(ostream& output)
     output << cells_.at(data_pointer_);
 }
 
-void Processor::loop_start()
+void Processor::loop_start(Operation operation)
 {
     if (cells_.at(data_pointer_) != 0)
-        return;
-
-    int depth = 1;
-
-    while (depth > 0)
     {
-        Instruction instruction = program_.at(++current_instruction_);
-
-        if (instruction == LoopStart)
-            depth++;
-        else if (instruction == LoopEnd)
-            depth--;
+        return;
     }
+
+    current_instruction_ = operation.matching_bracket.value();
 }
 
-void Processor::loop_end()
+void Processor::loop_end(Operation operation)
 {
     if (cells_.at(data_pointer_) == 0)
-        return;
-
-    int depth = 1;
-
-    while (depth > 0)
     {
-        Instruction instruction = program_.at(--current_instruction_);
-
-        if (instruction == LoopStart)
-            depth--;
-        else if (instruction == LoopEnd)
-            depth++;
+        return;
     }
+
+    current_instruction_ = operation.matching_bracket.value();
 }
 
-void Processor::handle_instruction(Instruction instruction,
+void Processor::handle_operation(Operation operation,
                                    istream& in,
                                    ostream& out
                                    )
 {
-    switch (instruction)
+    switch (operation.type)
     {
     case Instruction::MoveRight:
         move_right();
@@ -108,10 +92,10 @@ void Processor::handle_instruction(Instruction instruction,
         input(in);
         break;
     case Instruction::LoopStart:
-        loop_start();
+        loop_start(operation);
         break;
     case Instruction::LoopEnd:
-        loop_end();
+        loop_end(operation);
         break;
     default:
         break;
@@ -127,7 +111,7 @@ State Processor::step(istream& in, ostream& out)
         return state_;
     }
 
-    handle_instruction(program_.at(current_instruction_), in, out);
+    handle_operation(program_.at(current_instruction_), in, out);
     current_instruction_++;
 
     state_ = Running;
@@ -137,9 +121,9 @@ State Processor::step(istream& in, ostream& out)
 bool Processor::load(Brainfuck program)
 {
     reset();
-    for (auto& instruction : program.get_program())
+    for (auto& operation : program.get_program())
     {
-        program_.push_back(instruction);
+        program_.push_back(operation);
     }
 
     if (program_.empty())

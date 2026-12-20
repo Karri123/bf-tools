@@ -17,33 +17,6 @@ void Compiler::load(Brainfuck program)
     program_ = program.get_program();
 }
 
-size_t Compiler::find_matching(size_t idx, shared_ptr<vector<Instruction>> program)
-{
-    int depth = 0;
-    size_t matching = idx;
-    while (matching < program->size())
-    {
-        Instruction& instruction = program->at(matching);
-        if (instruction == LoopStart)
-        {
-            depth++;
-        }
-        else if (instruction == LoopEnd)
-        {
-            depth--;
-        }
-
-        if (depth == 0)
-        {
-            return matching;
-        }
-
-        matching++;
-    }
-
-    return idx;
-}
-
 string Compiler::get_instruction_template(Instruction type)
 {
     switch(type)
@@ -84,10 +57,11 @@ shared_ptr<string> Compiler::build_instruction(size_t consecutive,
     return instruction;
 }
 
-pair<size_t, shared_ptr<string>> Compiler::get_inner(size_t idx,
-                                           shared_ptr<vector<Instruction>> program)
+pair<size_t, shared_ptr<string>> Compiler::get_inner(Operation operation,
+                                           shared_ptr<vector<Operation>> program)
 {
-    size_t matching = find_matching(idx, program);
+    size_t idx = operation.idx;
+    size_t matching = operation.matching_bracket.value();
     shared_ptr<string> inner = compile_block(idx + 1, matching - 1, program);
     if (!inner)
     {
@@ -98,13 +72,13 @@ pair<size_t, shared_ptr<string>> Compiler::get_inner(size_t idx,
 }
 
 size_t Compiler::count_consecutive(size_t idx,
-                         shared_ptr<vector<Instruction>> program)
+                         shared_ptr<vector<Operation>> program)
 {
-    Instruction original = program->at(idx);
+    Instruction original = program->at(idx).type;
     size_t count = 0;
     while (idx < program->size())
     {
-        if (program->at(idx) != original)
+        if (program->at(idx).type != original)
         {
             return count;
         }
@@ -118,16 +92,17 @@ size_t Compiler::count_consecutive(size_t idx,
 
 shared_ptr<string> Compiler::compile_block(size_t idx,
                                  size_t last,
-                                 shared_ptr<vector<Instruction>> program)
+                                 shared_ptr<vector<Operation>> program)
 {
     shared_ptr<string> block = make_shared<string>("");
     while (idx <= last)
     {
-        Instruction instruction = program->at(idx);
+        Operation operation = program->at(idx);
+        Instruction instruction = operation.type;
 
         if (instruction == LoopStart)
         {
-            auto inner = get_inner(idx, program);
+            auto inner = get_inner(operation, program);
             *block += *inner.second;
             idx = inner.first;
         }
@@ -178,7 +153,7 @@ bool Compiler::compile(string path)
 
     shared_ptr<string> compiled = compile_block(0,
                                                program_.size() - 1,
-                                               make_shared<vector<Instruction>>(program_)
+                                               make_shared<vector<Operation>>(program_)
                                                );
 
     shared_ptr<string> program = attach_boilerplate(compiled);

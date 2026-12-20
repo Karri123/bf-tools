@@ -27,7 +27,7 @@ public:
     optional<Instruction> get_instruction(size_t idx) const;
     uint8_t get_cell(size_t idx) const;
 private:
-    void handle_instruction(Instruction instruction,
+    void handle_operation(Operation operation,
                             istream& in,
                             ostream& out);
     void output(ostream& out);
@@ -36,10 +36,10 @@ private:
     void cell_increment();
     void move_left();
     void move_right();
-    void loop_start();
-    void loop_end();
+    void loop_start(Operation operation);
+    void loop_end(Operation operation);
 
-    vector<Instruction> program_ = {};
+    vector<Operation> program_ = {};
     vector<uint8_t> cells_ = {};
     size_t data_pointer_ = 0;
     size_t current_instruction_ = 0;
