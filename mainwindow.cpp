@@ -3,6 +3,7 @@
 #include "codeeditor.hh"
 #include "infowidget.hh"
 #include <QVBoxLayout>
+#include <inforow.hh>
 
 #include <QStyle>
 #include <QIcon>
@@ -28,6 +29,12 @@ MainWindow::MainWindow(QWidget *parent):
     data_ptr_info->set_status("5");
 
     layout->addWidget(data_ptr_info);
+
+    InfoRow* test_row = new InfoRow();
+    test_row->set_left("Left");
+    test_row->set_right("Right");
+
+    layout->addWidget(test_row);
 
 }
 
