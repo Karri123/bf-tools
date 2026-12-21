@@ -57,6 +57,16 @@ void CodeEditor::on_text_changed()
 
 bool CodeEditor::file_save()
 {
+    if (filepath_.isEmpty())
+    {
+        filepath_ = QFileDialog::getSaveFileName(
+            this,
+            "Save Brainfuck program",
+            "untitled.b",
+            "Brainfuck files (*.b *.bf);;All files (*)"
+            );
+    }
+
     QFile file(filepath_);
     if(!file.open(QIODevice::ReadWrite))
     {

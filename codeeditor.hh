@@ -38,7 +38,7 @@ private slots:
 private:
     bool is_saved_ = true;
     QWidget *lineNumberArea;
-    QString filepath_;
+    QString filepath_ = "";
 };
 
 
