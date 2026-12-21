@@ -12,6 +12,7 @@ SOURCES += \
         inforow.cpp \
         infowidget.cpp \
         interpreter.cpp \
+        labelbox.cpp \
         main.cpp \
         mainwindow.cpp \
         processor.cpp \
@@ -26,6 +27,7 @@ HEADERS += \
     inforow.hh \
     infowidget.hh \
     interpreter.hh \
+    labelbox.hh \
     linenumberarea.hh \
     mainwindow.hh \
     processor.hh \

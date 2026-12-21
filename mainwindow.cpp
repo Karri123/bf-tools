@@ -3,7 +3,8 @@
 #include "codeeditor.hh"
 #include "infowidget.hh"
 #include <QVBoxLayout>
-#include <inforow.hh>
+#include "inforow.hh"
+#include "labelbox.hh"
 
 #include <QStyle>
 #include <QIcon>
@@ -15,26 +16,32 @@ MainWindow::MainWindow(QWidget *parent):
     ui->setupUi(this);
     this->setWindowTitle(WINDOW_TITLE);
 
-    QWidget* central = new QWidget(ui->centralwidget);
-    QVBoxLayout* layout = new QVBoxLayout(central);
+    QHBoxLayout* layout = new QHBoxLayout(ui->centralwidget);
+    QVBoxLayout* left_panel = new QVBoxLayout();
     CodeEditor* editor = new CodeEditor();
-    layout->addWidget(editor);
 
-    InfoWidget* data_ptr_info = new InfoWidget();
+    LabelBox* program_info = new LabelBox();
+    program_info->set_label("Program Info");
+    QPixmap info_icon = style()
+                            ->standardIcon(QStyle::SP_MessageBoxInformation)
+                            .pixmap(20, 20);
+    program_info->set_icon(info_icon);
 
-    QPixmap test_icon = style()->standardIcon(QStyle::SP_DialogApplyButton).pixmap(20, 20);
+    QVBoxLayout* info_layout = new QVBoxLayout();
+    InfoRow* instruction_count = new InfoRow();
+    InfoRow* brackets_balanced = new InfoRow();
+    instruction_count->set_left("Instructions");
+    instruction_count->set_right("0");
+    brackets_balanced->set_left("Brackets");
+    brackets_balanced->set_right("Balanced");
+    info_layout->addWidget(brackets_balanced);
+    info_layout->addWidget(instruction_count);
+    program_info->set_layout(info_layout);
+    brackets_balanced->right_color("lime");
 
-    data_ptr_info->set_icon(test_icon);
-    data_ptr_info->set_label("Data pointer");
-    data_ptr_info->set_status("5");
-
-    layout->addWidget(data_ptr_info);
-
-    InfoRow* test_row = new InfoRow();
-    test_row->set_left("Left");
-    test_row->set_right("Right");
-
-    layout->addWidget(test_row);
+    layout->addLayout(left_panel);
+    left_panel->addWidget(editor);
+    left_panel->addWidget(program_info);
 
 }
 
