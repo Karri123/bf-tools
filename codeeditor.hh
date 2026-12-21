@@ -1,5 +1,9 @@
 // https://web.mit.edu/afs/athena/software/texmaker_v5.0.2/qt57/doc/qtwidgets/qtwidgets-widgets-codeeditor-example.html
 
+/*
+* Basically the example from there with some modifications
+*/
+
 #ifndef CODEEDITOR_HH
 #define CODEEDITOR_HH
 

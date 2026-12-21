@@ -9,6 +9,7 @@ SOURCES += \
         brainfuck.cpp \
         codeeditor.cpp \
         compiler.cpp \
+        infowidget.cpp \
         interpreter.cpp \
         main.cpp \
         mainwindow.cpp \
@@ -20,6 +21,7 @@ HEADERS += \
     brainfuck.hh \
     codeeditor.hh \
     compiler.hh \
+    infowidget.hh \
     interpreter.hh \
     linenumberarea.hh \
     mainwindow.hh \
