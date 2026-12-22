@@ -44,15 +44,10 @@ CodeEditor::CodeEditor(QWidget *parent) : QPlainTextEdit(parent)
         );
 }
 
-void CodeEditor::set_saved(bool saved)
-{
-    is_saved_ = saved;
-}
-
 void CodeEditor::on_text_changed()
 {
     QString text = toPlainText();
-    set_saved(false);
+    document->setModified(true);
 }
 
 bool CodeEditor::file_save()
@@ -77,7 +72,8 @@ bool CodeEditor::file_save()
     QTextStream stream(&file);
     stream << text;
 
-    set_saved(true);
+    document()->setModified(false);
+    emit program_updated(toPlainText());
     return true;
 }
 
@@ -103,6 +99,7 @@ bool CodeEditor::load_file(const QString& path)
 
     document()->setModified(false);
 
+    emit program_updated(toPlainText());
     return true;
 }
 

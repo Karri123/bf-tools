@@ -27,7 +27,6 @@ protected:
 
 private slots:
     void on_text_changed();
-    void set_saved(bool saved);
     bool file_save();
     void file_open();
     bool load_file(const QString& path);
@@ -35,8 +34,10 @@ private slots:
     void highlightCurrentLine();
     void updateLineNumberArea(const QRect &, int);
 
+signals:
+    void program_updated(const QString program);
+
 private:
-    bool is_saved_ = true;
     QWidget *lineNumberArea;
     QString filepath_ = "";
 };
