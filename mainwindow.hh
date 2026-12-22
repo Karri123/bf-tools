@@ -11,6 +11,7 @@
 #include "programinfo.hh"
 #include <QPushButton>
 #include <QStyle>
+#include "iobox.hh"
 
 const QString WINDOW_TITLE = "BF Tools";
 const QStyle::StandardPixmap BUTTON_STEP_ICON = QStyle::SP_MediaPlay;
@@ -37,6 +38,8 @@ private:
     CodeEditor* editor_ = new CodeEditor();
     ProgramInfo* program_info_ = new ProgramInfo();
     QPushButton* button_step_ = new QPushButton();
+    IOBox* io_box_ = new IOBox();
+
 
     void on_file_updated(const QString& source);
     void on_debugger_updated(State state);

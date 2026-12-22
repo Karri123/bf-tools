@@ -13,6 +13,7 @@ SOURCES += \
         inforow.cpp \
         infowidget.cpp \
         interpreter.cpp \
+        iobox.cpp \
         labelbox.cpp \
         main.cpp \
         mainwindow.cpp \
@@ -30,6 +31,7 @@ HEADERS += \
     inforow.hh \
     infowidget.hh \
     interpreter.hh \
+    iobox.hh \
     labelbox.hh \
     linenumberarea.hh \
     mainwindow.hh \
@@ -39,3 +41,6 @@ HEADERS += \
 
 FORMS += \
     mainwindow.ui
+
+RESOURCES += \
+    resources.qrc

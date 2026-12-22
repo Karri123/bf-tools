@@ -23,6 +23,7 @@ MainWindow::MainWindow(QWidget *parent):
     layout->addLayout(right_panel);
 
     left_panel->addWidget(editor_);
+    left_panel->addWidget(io_box_);
     right_panel->addWidget(program_info_);
 
     button_step_->setText("Step");
