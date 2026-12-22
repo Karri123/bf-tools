@@ -1,6 +1,7 @@
 #include "programinfo.hh"
 #include "inforow.hh"
 #include <QVBoxLayout>
+#include "processor.hh"
 
 ProgramInfo::ProgramInfo(QWidget* parent): QWidget(parent)
 {
@@ -16,8 +17,8 @@ ProgramInfo::ProgramInfo(QWidget* parent): QWidget(parent)
     box->set_layout(contents);
 
     status_->set_left("Status");
-    status_->set_right("Stopped");
-    status_->right_color("lime");
+    status_->set_right(QString::fromStdString(STATUS_TEXT.at(Idle)));
+    status_->right_color(QString::fromStdString(STATUS_COLORS.at(Idle)));
 
     brackets_->set_left("Brackets");
     brackets_->set_right("Balanced");
