@@ -9,6 +9,7 @@ SOURCES += \
         brainfuck.cpp \
         codeeditor.cpp \
         compiler.cpp \
+        debugger.cpp \
         inforow.cpp \
         infowidget.cpp \
         interpreter.cpp \
@@ -23,6 +24,7 @@ HEADERS += \
     brainfuck.hh \
     codeeditor.hh \
     compiler.hh \
+    debugger.hh \
     infopoint.hh \
     inforow.hh \
     infowidget.hh \

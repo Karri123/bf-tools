@@ -53,7 +53,7 @@ void Processor::loop_start(Operation operation)
         return;
     }
 
-    current_instruction_ = operation.matching_bracket.value();
+    current_operation_ = operation.matching_bracket.value();
 }
 
 void Processor::loop_end(Operation operation)
@@ -63,7 +63,7 @@ void Processor::loop_end(Operation operation)
         return;
     }
 
-    current_instruction_ = operation.matching_bracket.value();
+    current_operation_ = operation.matching_bracket.value();
 }
 
 void Processor::handle_operation(Operation operation,
@@ -105,14 +105,14 @@ void Processor::handle_operation(Operation operation,
 
 State Processor::step(istream& in, ostream& out)
 {
-    if (current_instruction_ >= program_.size())
+    if (current_operation_ >= program_.size())
     {
         state_ = Finished;
         return state_;
     }
 
-    handle_operation(program_.at(current_instruction_), in, out);
-    current_instruction_++;
+    handle_operation(program_.at(current_operation_), in, out);
+    current_operation_++;
 
     state_ = Running;
     return state_;
@@ -139,8 +139,29 @@ void Processor::reset()
     state_ = Waiting;
     program_.clear();
     data_pointer_ = 0;
-    current_instruction_ = 0;
+    current_operation_ = 0;
     cells_ = vector<uint8_t>(CELL_COUNT, 0);
+}
+
+// Funny little getters
+optional<Operation> Processor::get_current_operation()
+{
+    if (state_ == Finished)
+    {
+        return optional<Operation>();
+    }
+
+    return program_.at(current_operation_);
+}
+
+uint8_t Processor::get_cell(size_t idx)
+{
+    return cells_.at(idx);
+}
+
+size_t Processor::get_data_pointer()
+{
+    return data_pointer_;
 }
 
 

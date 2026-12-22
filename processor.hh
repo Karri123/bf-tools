@@ -22,10 +22,9 @@ public:
     bool load(Brainfuck program);
     void reset();
     State step(istream& in, ostream& out);
-    size_t get_data_pointer() const;
-    size_t get_instruction_idx() const;
-    optional<Instruction> get_instruction(size_t idx) const;
-    uint8_t get_cell(size_t idx) const;
+    size_t get_data_pointer();
+    optional<Operation> get_current_operation();
+    uint8_t get_cell(size_t idx);
 private:
     void handle_operation(Operation operation,
                             istream& in,
@@ -42,7 +41,7 @@ private:
     vector<Operation> program_ = {};
     vector<uint8_t> cells_ = {};
     size_t data_pointer_ = 0;
-    size_t current_instruction_ = 0;
+    size_t current_operation_ = 0;
 
     State state_ = Waiting;
 };

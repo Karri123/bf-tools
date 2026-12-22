@@ -24,7 +24,7 @@ bool Brainfuck::match_brackets()
     {
         Operation& operation = program_.at(idx);
 
-        if (operation.type != LoopStart)
+        if (operation.type != LoopStart && operation.type != LoopEnd)
         {
             continue;
         }
