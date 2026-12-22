@@ -4,6 +4,9 @@
 
 #include "processor.hh"
 #include <functional>
+#include <sstream>
+
+using namespace std;
 
 class Debugger
 {
@@ -16,7 +19,9 @@ public:
     void set_program(Brainfuck brainfuck);
     void reset();
     optional<Operation> get_current_operation();
+    string get_output();
 private:
+    ostringstream output_;
     Processor processor_ = Processor();
     std::function<void(State)> update_callback_;
 };

@@ -14,6 +14,7 @@ class IOBox: public QWidget
 public:
     IOBox(QWidget* parent = nullptr);
     virtual ~IOBox();
+    void set_output(QString text);
 private:
     QPlainTextEdit* output_box_ = new QPlainTextEdit();
 };

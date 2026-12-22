@@ -18,12 +18,17 @@ void Debugger::set_update_callback(std::function<void(State)> callback)
 
 void Debugger::step()
 {
-    State state = processor_.step(cin, cout);
+    State state = processor_.step(cin, output_);
 
     if (update_callback_)
     {
         update_callback_(state);
     }
+}
+
+string Debugger::get_output()
+{
+    return output_.str();
 }
 
 void Debugger::set_program(Brainfuck brainfuck)
@@ -33,6 +38,8 @@ void Debugger::set_program(Brainfuck brainfuck)
 
 void Debugger::reset()
 {
+    output_.str("");
+    output_.clear();
     processor_.reset();
 }
 

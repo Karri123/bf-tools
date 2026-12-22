@@ -25,3 +25,8 @@ IOBox::~IOBox()
 {
 
 }
+
+void IOBox::set_output(QString text)
+{
+    output_box_->setPlainText(text);
+}

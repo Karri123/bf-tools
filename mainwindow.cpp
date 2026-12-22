@@ -62,11 +62,14 @@ void MainWindow::on_debugger_updated(State state)
     {
         editor_->highlight_instruction(operation->idx);
     }
+
+    io_box_->set_output(QString::fromStdString(debugger_.get_output()));
 }
 
 void MainWindow::on_file_updated(const QString& source)
 {
     brainfuck_.read_from_string(source.toStdString());
+    debugger_.reset();
     debugger_.set_program(brainfuck_);
 
     bool balanced = brainfuck_.balanced();
