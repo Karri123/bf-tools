@@ -1,5 +1,5 @@
 #include "debugger.hh"
-
+#include <utility>
 
 Debugger::Debugger()
 {
@@ -9,6 +9,21 @@ Debugger::Debugger()
 Debugger::~Debugger()
 {
 
+}
+
+void Debugger::set_update_callback(std::function<void(State)> callback)
+{
+    update_callback_ = std::move(callback);
+}
+
+void Debugger::step()
+{
+    State state = processor_.step(cin, cout);
+
+    if (update_callback_)
+    {
+        update_callback_(state);
+    }
 }
 
 void Debugger::set_program(Brainfuck brainfuck)

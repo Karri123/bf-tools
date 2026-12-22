@@ -3,6 +3,7 @@
 
 
 #include "processor.hh"
+#include <functional>
 
 class Debugger
 {
@@ -10,10 +11,13 @@ public:
     Debugger();
     virtual ~Debugger();
     State get_state();
+    void set_update_callback(std::function<void(State)> callback);
+    void step();
     void set_program(Brainfuck brainfuck);
     void reset();
 private:
     Processor processor_ = Processor();
+    std::function<void(State)> update_callback_;
 };
 
 #endif // DEBUGGER_HH

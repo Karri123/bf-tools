@@ -22,19 +22,39 @@ MainWindow::MainWindow(QWidget *parent):
     layout->addLayout(left_panel);
     layout->addLayout(right_panel);
 
-    left_panel->addWidget(editor);
+    left_panel->addWidget(editor_);
     right_panel->addWidget(program_info_);
 
-    connect(editor,
+    button_step_->setText("Step");
+    button_step_->setIcon(style()->standardIcon(BUTTON_STEP_ICON).pixmap(20, 20));
+    right_panel->addWidget(button_step_);
+
+    connect(button_step_, &QPushButton::clicked,
+            this, [this]()
+            {
+                debugger_.step();
+            });
+
+    connect(editor_,
             &CodeEditor::file_updated,
             this,
             &MainWindow::on_file_updated);
+
+    debugger_.set_update_callback([this](State state)
+                                  {
+                                      on_debugger_updated(state);
+                                  });
 
 }
 
 MainWindow::~MainWindow()
 {
     delete ui;
+}
+
+void MainWindow::on_debugger_updated(State state)
+{
+    program_info_->set_status_info(state);
 }
 
 void MainWindow::on_file_updated(const QString& source)

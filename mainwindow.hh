@@ -9,8 +9,11 @@
 #include "brainfuck.hh"
 #include "codeeditor.hh"
 #include "programinfo.hh"
+#include <QPushButton>
+#include <QStyle>
 
 const QString WINDOW_TITLE = "BF Tools";
+const QStyle::StandardPixmap BUTTON_STEP_ICON = QStyle::SP_MediaPlay;
 
 namespace Ui {
 class MainWindow;
@@ -34,8 +37,11 @@ private:
     Interpreter interpreter_ = Interpreter();
     Brainfuck brainfuck_ = Brainfuck();
 
-    CodeEditor* editor = new CodeEditor();
+    CodeEditor* editor_ = new CodeEditor();
     ProgramInfo* program_info_ = new ProgramInfo();
+    QPushButton* button_step_ = new QPushButton();
+
+    void on_debugger_updated(State state);
 };
 
 #endif // MAINWINDOW_HH
