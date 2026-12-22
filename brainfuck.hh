@@ -35,12 +35,15 @@ class Brainfuck
 public:
     Brainfuck();
     virtual ~Brainfuck();
-    bool match_brackets();
+    bool balanced();
     bool read_from_file(string path);
     bool read_from_string(string program);
     bool is_empty();
     vector<Operation> get_program();
+    size_t operation_count();
 private:
+    bool match_brackets();
+    bool balanced_ = true;
     bool is_valid(char instruction);
     vector<Operation> program_ = {};
 };

@@ -47,7 +47,7 @@ CodeEditor::CodeEditor(QWidget *parent) : QPlainTextEdit(parent)
 void CodeEditor::on_text_changed()
 {
     QString text = toPlainText();
-    document->setModified(true);
+    document()->setModified(true);
 }
 
 bool CodeEditor::file_save()

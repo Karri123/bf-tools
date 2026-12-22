@@ -11,7 +11,9 @@ enum State
     Error,
     Running,
     Waiting,
-    Finished
+    Paused,
+    Finished,
+    Idle
 };
 
 class Processor
@@ -21,6 +23,7 @@ public:
     virtual ~Processor();
     bool load(Brainfuck program);
     void reset();
+    State get_state();
     State step(istream& in, ostream& out);
     size_t get_data_pointer();
     optional<Operation> get_current_operation();
@@ -44,7 +47,7 @@ private:
     size_t data_pointer_ = 0;
     size_t current_operation_ = 0;
 
-    State state_ = Waiting;
+    State state_ = Idle;
 };
 
 #endif // PROCESSOR_HH

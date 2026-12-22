@@ -136,7 +136,7 @@ bool Processor::load(Brainfuck program)
 
 void Processor::reset()
 {
-    state_ = Waiting;
+    state_ = Idle;
     program_.clear();
     data_pointer_ = 0;
     current_operation_ = 0;
@@ -172,6 +172,11 @@ uint8_t Processor::get_cell(size_t idx)
 size_t Processor::get_data_pointer()
 {
     return data_pointer_;
+}
+
+State Processor::get_state()
+{
+    return state_;
 }
 
 

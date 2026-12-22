@@ -8,6 +8,7 @@
 #include "interpreter.hh"
 #include "brainfuck.hh"
 #include "codeeditor.hh"
+#include "programinfo.hh"
 
 const QString WINDOW_TITLE = "BF Tools";
 
@@ -32,6 +33,9 @@ private:
     Debugger debugger_ = Debugger();
     Interpreter interpreter_ = Interpreter();
     Brainfuck brainfuck_ = Brainfuck();
+
+    CodeEditor* editor = new CodeEditor();
+    ProgramInfo* program_info_ = new ProgramInfo();
 };
 
 #endif // MAINWINDOW_HH

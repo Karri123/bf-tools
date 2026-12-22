@@ -93,8 +93,7 @@ bool Brainfuck::read_from_string(string program)
 
     if (depth != 0 || !match_brackets())
     {
-        program_.clear();
-        return false;
+        balanced_ = false;
     }
 
     return true;
@@ -121,9 +120,19 @@ bool Brainfuck::read_from_file(string path)
     return read_from_string(program);
 }
 
+bool Brainfuck::balanced()
+{
+    return balanced_;
+}
+
 bool Brainfuck::is_empty()
 {
     return program_.empty();
+}
+
+size_t Brainfuck::operation_count()
+{
+    return program_.size();
 }
 
 vector<Operation> Brainfuck::get_program()
