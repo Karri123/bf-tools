@@ -63,7 +63,7 @@ bool CodeEditor::file_save()
     }
 
     QFile file(filepath_);
-    if(!file.open(QIODevice::ReadWrite))
+    if(!file.open(QIODevice::WriteOnly | QIODevice::Truncate))
     {
         return false;
     }

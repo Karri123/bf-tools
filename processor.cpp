@@ -114,7 +114,10 @@ State Processor::step(istream& in, ostream& out)
     handle_operation(program_.at(current_operation_), in, out);
     current_operation_++;
 
-    state_ = Running;
+    state_ = current_operation_ >= program_.size()
+                 ? Finished
+                 : Running;
+
     return state_;
 }
 
@@ -146,9 +149,9 @@ void Processor::reset()
 // Funny little getters
 optional<Operation> Processor::get_current_operation()
 {
-    if (state_ == Finished)
+    if (current_operation_ >= program_.size())
     {
-        return optional<Operation>();
+        return nullopt;
     }
 
     return program_.at(current_operation_);
