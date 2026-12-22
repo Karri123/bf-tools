@@ -35,7 +35,7 @@ private slots:
     void updateLineNumberArea(const QRect &, int);
 
 signals:
-    void program_updated(const QString program);
+    void file_updated(const QString program);
 
 private:
     QWidget *lineNumberArea;

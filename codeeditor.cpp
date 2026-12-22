@@ -73,7 +73,7 @@ bool CodeEditor::file_save()
     stream << text;
 
     document()->setModified(false);
-    emit program_updated(toPlainText());
+    emit file_updated(toPlainText());
     return true;
 }
 
@@ -99,7 +99,7 @@ bool CodeEditor::load_file(const QString& path)
 
     document()->setModified(false);
 
-    emit program_updated(toPlainText());
+    emit file_updated(toPlainText());
     return true;
 }
 

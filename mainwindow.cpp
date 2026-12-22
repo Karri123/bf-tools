@@ -26,9 +26,9 @@ MainWindow::MainWindow(QWidget *parent):
     right_panel->addWidget(program_info_);
 
     connect(editor,
-            &CodeEditor::program_updated,
+            &CodeEditor::file_updated,
             this,
-            &MainWindow::on_program_updated);
+            &MainWindow::on_file_updated);
 
 }
 
@@ -37,7 +37,7 @@ MainWindow::~MainWindow()
     delete ui;
 }
 
-void MainWindow::on_program_updated(const QString& source)
+void MainWindow::on_file_updated(const QString& source)
 {
     brainfuck_.read_from_string(source.toStdString());
     debugger_.set_program(brainfuck_);

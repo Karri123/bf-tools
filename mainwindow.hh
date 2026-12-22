@@ -25,7 +25,7 @@ public:
     ~MainWindow();
 
 private slots:
-    void on_program_updated(const QString& source);
+    void on_file_updated(const QString& source);
 
 private:
     Ui::MainWindow *ui;
