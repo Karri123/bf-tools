@@ -10,7 +10,6 @@ SOURCES += \
         codeeditor.cpp \
         compiler.cpp \
         debugger.cpp \
-        infopanel.cpp \
         inforow.cpp \
         infowidget.cpp \
         interpreter.cpp \
@@ -18,6 +17,7 @@ SOURCES += \
         main.cpp \
         mainwindow.cpp \
         processor.cpp \
+        programinfo.cpp \
         tempfile.cpp
 
 HEADERS += \
@@ -26,7 +26,6 @@ HEADERS += \
     codeeditor.hh \
     compiler.hh \
     debugger.hh \
-    infopanel.hh \
     infopoint.hh \
     inforow.hh \
     infowidget.hh \
@@ -35,6 +34,7 @@ HEADERS += \
     linenumberarea.hh \
     mainwindow.hh \
     processor.hh \
+    programinfo.hh \
     tempfile.hh
 
 FORMS += \
