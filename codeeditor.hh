@@ -10,6 +10,9 @@
 #include <QPlainTextEdit>
 #include <QFileDialog>
 #include <QMessageBox>
+#include <optional>
+
+using namespace std;
 
 
 class CodeEditor : public QPlainTextEdit
@@ -21,6 +24,7 @@ public:
 
     void lineNumberAreaPaintEvent(QPaintEvent *event);
     int lineNumberAreaWidth();
+    void highlight_instruction(optional<size_t> idx);
 
 protected:
     void resizeEvent(QResizeEvent *event) Q_DECL_OVERRIDE;
@@ -40,6 +44,7 @@ signals:
 private:
     QWidget *lineNumberArea;
     QString filepath_ = "";
+    optional<size_t> highlighted_instruction_;
 };
 
 

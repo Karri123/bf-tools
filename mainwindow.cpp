@@ -55,6 +55,12 @@ MainWindow::~MainWindow()
 void MainWindow::on_debugger_updated(State state)
 {
     program_info_->set_status_info(state);
+    optional<Operation> operation = debugger_.get_current_operation();
+
+    if (operation.has_value())
+    {
+        editor_->highlight_instruction(operation->idx);
+    }
 }
 
 void MainWindow::on_file_updated(const QString& source)

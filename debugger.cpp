@@ -40,3 +40,8 @@ State Debugger::get_state()
 {
     return processor_.get_state();
 }
+
+optional<Operation> Debugger::get_current_operation()
+{
+    return processor_.get_current_operation();
+}

@@ -183,6 +183,26 @@ void CodeEditor::highlightCurrentLine()
     }
 
     setExtraSelections(extraSelections);
+
+    if (highlighted_instruction_.has_value())
+    {
+        QTextEdit::ExtraSelection selection;
+        QTextCursor cursor(document());
+
+        cursor.setPosition(highlighted_instruction_.value());
+        cursor.movePosition(
+            QTextCursor::Right,
+            QTextCursor::KeepAnchor
+            );
+
+        selection.cursor = cursor;
+        selection.format.setBackground(QColor("#22c55e"));
+        selection.format.setForeground(Qt::black);
+
+        extraSelections.append(selection);
+    }
+
+    setExtraSelections(extraSelections);
 }
 
 
@@ -209,6 +229,12 @@ void CodeEditor::lineNumberAreaPaintEvent(QPaintEvent *event)
         bottom = top + (int) blockBoundingRect(block).height();
         ++blockNumber;
     }
+}
+
+void CodeEditor::highlight_instruction(optional<size_t> idx)
+{
+    highlighted_instruction_ = idx;
+    highlightCurrentLine();
 }
 
 

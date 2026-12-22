@@ -15,6 +15,7 @@ public:
     void step();
     void set_program(Brainfuck brainfuck);
     void reset();
+    optional<Operation> get_current_operation();
 private:
     Processor processor_ = Processor();
     std::function<void(State)> update_callback_;
