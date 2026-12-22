@@ -41,7 +41,7 @@ void ProgramInfo::set_bracket_info(bool balanced)
     auto color = balanced ? COLOR_BRACKETS_BALANCED : COLOR_BRACKETS_UNBALANCED ;
     QString text  = balanced ? "Balanced" : "Unbalanced" ;
     brackets_->right_color(color);
-    brackets_->right_color(text);
+    brackets_->set_right(text);
 }
 
 void ProgramInfo::set_status_info(State state)

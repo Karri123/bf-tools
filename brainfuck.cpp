@@ -1,5 +1,7 @@
 #include "brainfuck.hh"
 #include <fstream>
+#include <QDebug>
+#include <iostream>
 
 Brainfuck::Brainfuck()
 {

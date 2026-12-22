@@ -23,5 +23,5 @@ void Debugger::reset()
 
 State Debugger::get_state()
 {
-    processor_.get_state();
+    return processor_.get_state();
 }

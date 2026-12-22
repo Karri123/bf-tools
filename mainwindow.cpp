@@ -39,12 +39,14 @@ MainWindow::~MainWindow()
 
 void MainWindow::on_program_updated(const QString& source)
 {
-    bool valid = brainfuck_.read_from_string(source.toStdString());
-    size_t operations = brainfuck_.operation_count();
+    brainfuck_.read_from_string(source.toStdString());
     debugger_.set_program(brainfuck_);
+
+    bool balanced = brainfuck_.balanced();
+    size_t operations = brainfuck_.operation_count();
     State state = debugger_.get_state();
 
-    program_info_->set_bracket_info(valid);
+    program_info_->set_bracket_info(balanced);
     program_info_->set_status_info(state);
     program_info_->set_instructions(operations);
 }
