@@ -26,9 +26,41 @@ MainWindow::MainWindow(QWidget *parent):
     left_panel->addWidget(io_box_);
     right_panel->addWidget(program_info_);
 
+    QHBoxLayout* controls = new QHBoxLayout();
+    right_panel->addLayout(controls);
+
     button_step_->setText("Step");
     button_step_->setIcon(style()->standardIcon(BUTTON_STEP_ICON).pixmap(20, 20));
-    right_panel->addWidget(button_step_);
+    controls->addWidget(button_step_);
+
+    button_auto_steps_->setText("Run");
+    button_auto_steps_->setIcon(style()->standardIcon(BUTTON_STEP_ICON).pixmap(20, 20));
+    controls->addWidget(button_auto_steps_);
+
+    steps_per_sec_->setRange(1, 100);
+    steps_per_sec_->setSuffix(" instr/s");
+    controls->addWidget(steps_per_sec_);
+
+    timer_->setInterval(steps_per_sec_->value());
+
+    timer_->setInterval(1000 / steps_per_sec_->value());
+
+    connect(steps_per_sec_, &QSpinBox::valueChanged,
+            this, [this](int speed)
+            {
+                timer_->setInterval(1000 / speed);
+            });
+
+    connect(timer_, &QTimer::timeout, this, [this]()
+            {
+                debugger_.step();
+            });
+
+    connect(button_auto_steps_, &QPushButton::clicked,
+            this, [this]()
+            {
+                instructions_per_sec();
+            });
 
     connect(button_step_, &QPushButton::clicked,
             this, [this]()
@@ -53,8 +85,28 @@ MainWindow::~MainWindow()
     delete ui;
 }
 
+void MainWindow::instructions_per_sec()
+{
+    if (timer_->isActive())
+    {
+        button_auto_steps_->setText("Run");
+        program_info_->set_status_info(Paused);
+        timer_->stop();
+        return;
+    }
+
+    button_auto_steps_->setText("Pause");
+    program_info_->set_status_info(Running);
+    timer_->start();
+}
+
 void MainWindow::on_debugger_updated(State state)
 {
+    if (state == Finished || state == Waiting)
+    {
+        timer_->stop();
+    }
+
     program_info_->set_status_info(state);
     optional<Operation> operation = debugger_.get_current_operation();
 
