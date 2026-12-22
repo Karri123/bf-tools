@@ -27,9 +27,6 @@ public:
     explicit MainWindow(QWidget *parent = nullptr);
     ~MainWindow();
 
-private slots:
-    void on_file_updated(const QString& source);
-
 private:
     Ui::MainWindow *ui;
     Compiler compiler_ = Compiler();
@@ -41,6 +38,7 @@ private:
     ProgramInfo* program_info_ = new ProgramInfo();
     QPushButton* button_step_ = new QPushButton();
 
+    void on_file_updated(const QString& source);
     void on_debugger_updated(State state);
 };
 
