@@ -83,7 +83,6 @@ bool Brainfuck::match_brackets()
 bool Brainfuck::read_from_string(string program)
 {
     program_ = {};
-    int depth = 0;
     for (size_t idx = 0; idx < program.size(); idx++)
     {
         char ch = program.at(idx);
