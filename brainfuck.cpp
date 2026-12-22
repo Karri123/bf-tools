@@ -33,7 +33,12 @@ bool Brainfuck::match_brackets()
 
         if (operation.type == LoopEnd)
         {
-            return false;
+            if (!operation.matching_bracket.has_value())
+            {
+                return false;
+            }
+
+            continue;
         }
 
         int depth = 0;
@@ -93,10 +98,7 @@ bool Brainfuck::read_from_string(string program)
         program_.push_back(operation);
     }
 
-    if (depth != 0 || !match_brackets())
-    {
-        balanced_ = false;
-    }
+    balanced_ = match_brackets();
 
     return true;
 }
