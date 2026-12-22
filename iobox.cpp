@@ -13,7 +13,7 @@ IOBox::IOBox(QWidget* parent): QWidget(parent)
     box->set_layout(contents);
 
     box->set_label(IOBOX_LABEL);
-    box->set_icon(IOBOX_ICON.pixmap(20, 20));
+    box->set_icon(QIcon(IOBOX_ICON).pixmap(20, 20));
 
     output_box_->setReadOnly(true);
     output_box_->setMaximumHeight(150);

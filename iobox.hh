@@ -6,7 +6,7 @@
 #include <QIcon>
 #include <QPlainTextEdit>
 
-const QIcon IOBOX_ICON = QIcon(":/icons/terminal.svg");
+const QString IOBOX_ICON = ":/icons/terminal.svg";
 const QString IOBOX_LABEL = "I/O";
 
 class IOBox: public QWidget
