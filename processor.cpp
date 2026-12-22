@@ -154,6 +154,16 @@ optional<Operation> Processor::get_current_operation()
     return program_.at(current_operation_);
 }
 
+optional<Operation> Processor::get_operation(size_t idx)
+{
+    if (idx < program_.size())
+    {
+        return program_.at(idx);
+    }
+
+    return optional<Operation>();
+}
+
 uint8_t Processor::get_cell(size_t idx)
 {
     return cells_.at(idx);
