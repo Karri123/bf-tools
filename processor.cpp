@@ -110,6 +110,7 @@ State Processor::step(istream& in, ostream& out, bool input_buffered)
         state_ = Finished;
         return state_;
     }
+    operations_++;
 
     auto& operation = program_.at(current_operation_);
 
@@ -151,6 +152,7 @@ bool Processor::load(Brainfuck program)
 void Processor::reset()
 {
     state_ = Idle;
+    operations_ = 0;
     data_pointer_ = 0;
     current_operation_ = 0;
     cells_ = vector<uint8_t>(CELL_COUNT, 0);
@@ -165,6 +167,16 @@ optional<Operation> Processor::get_current_operation()
     }
 
     return program_.at(current_operation_);
+}
+
+size_t Processor::get_operations()
+{
+    return operations_;
+}
+
+size_t Processor::get_instruction_ptr()
+{
+    return current_operation_;
 }
 
 optional<Operation> Processor::get_operation(size_t idx)

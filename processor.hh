@@ -28,6 +28,8 @@ public:
     size_t get_data_pointer();
     optional<Operation> get_current_operation();
     optional<Operation> get_operation(size_t idx);
+    size_t get_instruction_ptr();
+    size_t get_operations();
     uint8_t get_cell(size_t idx);
 private:
     void handle_operation(Operation operation,
@@ -42,6 +44,7 @@ private:
     void loop_start(Operation operation);
     void loop_end(Operation operation);
 
+    size_t operations_ = 0;
     vector<Operation> program_ = {};
     vector<uint8_t> cells_ = {};
     size_t data_pointer_ = 0;

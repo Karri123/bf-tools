@@ -51,9 +51,24 @@ void Debugger::reset()
     update_callback_(processor_.get_state());
 }
 
+size_t Debugger::get_data_ptr()
+{
+    return processor_.get_data_pointer();
+}
+
+size_t Debugger::get_operations()
+{
+    return processor_.get_operations();
+}
+
 State Debugger::get_state()
 {
     return processor_.get_state();
+}
+
+size_t Debugger::get_instruction_ptr()
+{
+    return processor_.get_instruction_ptr();
 }
 
 optional<Operation> Debugger::get_current_operation()

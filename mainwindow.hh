@@ -17,6 +17,17 @@
 #include "executioninfo.hh"
 
 
+const map<Instruction, string> INSTRUCTION_STRING = {
+    {MoveRight, ">"},
+    {MoveLeft, "<"},
+    {Increment, "+"},
+    {Decrement, "-"},
+    {Output, "."},
+    {Input, ","},
+    {LoopStart, "["},
+    {LoopEnd, "]"}
+};
+
 const QString WINDOW_TITLE = "BF Tools";
 const QString BUTTON_STEP_ICON = ":/icons/play.svg";
 const QString BUTTON_RESET_ICON = ":/icons/undo.svg";

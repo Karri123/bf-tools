@@ -5,6 +5,10 @@
 #include "programinfo.hh"
 #include <QStyle>
 #include <QIcon>
+#include <string>
+
+
+using namespace std;
 
 MainWindow::MainWindow(QWidget *parent):
     QMainWindow(parent),
@@ -66,6 +70,7 @@ MainWindow::MainWindow(QWidget *parent):
             this, [this]()
             {
                 debugger_.reset();
+                execution_info_->reset();
             });
 
     connect(button_auto_steps_, &QPushButton::clicked,
@@ -147,11 +152,23 @@ void MainWindow::on_debugger_updated(State state)
     program_info_->set_status_info(state);
     optional<Operation> operation = debugger_.get_current_operation();
 
+
+    size_t data_ptr = debugger_.get_data_ptr();
+    size_t instruction_ptr = debugger_.get_instruction_ptr();
+    size_t operations = debugger_.get_operations();
+
+    execution_info_->set_data_ptr(data_ptr);
+    execution_info_->set_steps(operations);
+    execution_info_->set_instruction_ptr(instruction_ptr);
+
     if (operation.has_value())
     {
+        // I love how ugly this is
+        string instruction = INSTRUCTION_STRING.at(operation.value().type);
+        execution_info_->set_current_instruction(QString::fromStdString(instruction));
+
         editor_->highlight_instruction(operation->idx);
     }
-
     io_box_->set_output(QString::fromStdString(debugger_.get_output()));
 }
 

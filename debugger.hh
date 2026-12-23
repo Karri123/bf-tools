@@ -21,6 +21,9 @@ public:
     void provide_input(const string& input);
     optional<Operation> get_current_operation();
     string get_output();
+    size_t get_data_ptr();
+    size_t get_operations();
+    size_t get_instruction_ptr();
 private:
     stringstream input_;
     ostringstream output_;
