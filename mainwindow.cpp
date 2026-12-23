@@ -114,6 +114,7 @@ void MainWindow::on_debugger_updated(State state)
     if (state == Finished || state == Waiting)
     {
         instructions_per_sec();
+        timer_->stop();
     }
 
     program_info_->set_status_info(state);
