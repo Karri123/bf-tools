@@ -16,13 +16,16 @@ IOBox::IOBox(QWidget* parent): QWidget(parent)
     box->set_label(IOBOX_LABEL);
     box->set_icon(QIcon(IOBOX_ICON).pixmap(20, 20));
 
-    output_box_->setReadOnly(true);
-    output_box_->setMaximumHeight(150);
+    output_->setReadOnly(true);
+    output_->setMaximumHeight(150);
+
+    input_->setPlaceholderText("Input (byte)");
 
     QHBoxLayout* horizontal = new QHBoxLayout();
     contents->addLayout(horizontal);
-    horizontal->addWidget(output_box_);
-    horizontal->addWidget(input_box_);
+
+    horizontal->addWidget(output_);
+    horizontal->addWidget(input_);
 }
 
 IOBox::~IOBox()
@@ -32,5 +35,5 @@ IOBox::~IOBox()
 
 void IOBox::set_output(QString text)
 {
-    output_box_->setPlainText(text);
+    output_->setPlainText(text);
 }
