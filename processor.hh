@@ -24,7 +24,7 @@ public:
     bool load(Brainfuck program);
     void reset();
     State get_state();
-    State step(istream& in, ostream& out);
+    State step(istream& in, ostream& out, bool input_buffered = false);
     size_t get_data_pointer();
     optional<Operation> get_current_operation();
     optional<Operation> get_operation(size_t idx);

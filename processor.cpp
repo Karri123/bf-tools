@@ -103,11 +103,16 @@ void Processor::handle_operation(Operation operation,
 }
 
 
-State Processor::step(istream& in, ostream& out)
+State Processor::step(istream& in, ostream& out, bool input_buffered)
 {
     if (current_operation_ >= program_.size())
     {
         state_ = Finished;
+        return state_;
+    }
+
+    if (current_operation_ == Waiting && !input_buffered)
+    {
         return state_;
     }
 

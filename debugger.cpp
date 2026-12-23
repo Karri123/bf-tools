@@ -16,9 +16,13 @@ void Debugger::set_update_callback(std::function<void(State)> callback)
     update_callback_ = std::move(callback);
 }
 
-void Debugger::step()
+void Debugger::step(bool input_submitted)
 {
-    State state = processor_.step(cin, output_);
+    State state = processor_.step(input_, output_, input_submitted);
+    if (state == Finished || state == Waiting)
+    {
+        return;
+    }
 
     if (update_callback_)
     {
@@ -29,6 +33,11 @@ void Debugger::step()
 string Debugger::get_output()
 {
     return output_.str();
+}
+
+void Debugger::provide_input(const string& input)
+{
+    input_ << input;
 }
 
 void Debugger::set_program(Brainfuck brainfuck)

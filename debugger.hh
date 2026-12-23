@@ -15,12 +15,14 @@ public:
     virtual ~Debugger();
     State get_state();
     void set_update_callback(std::function<void(State)> callback);
-    void step();
+    void step(bool input_submitted = false);
     void set_program(Brainfuck brainfuck);
     void reset();
+    void provide_input(const string& input);
     optional<Operation> get_current_operation();
     string get_output();
 private:
+    stringstream input_;
     ostringstream output_;
     Processor processor_ = Processor();
     std::function<void(State)> update_callback_;

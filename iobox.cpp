@@ -19,13 +19,20 @@ IOBox::IOBox(QWidget* parent): QWidget(parent)
     output_->setReadOnly(true);
     output_->setMaximumHeight(150);
 
-    input_->setPlaceholderText("Input (byte)");
+    input_->setPlaceholderText(INPUT_PLACEHOLDER);
 
     QHBoxLayout* horizontal = new QHBoxLayout();
     contents->addLayout(horizontal);
 
     horizontal->addWidget(output_);
     horizontal->addWidget(input_);
+
+    connect(input_, &QLineEdit::returnPressed,
+            this, [this]()
+            {
+                emit input_submitted(input_->text() + "\n");
+                reset_input();
+            });
 }
 
 IOBox::~IOBox()
@@ -36,4 +43,15 @@ IOBox::~IOBox()
 void IOBox::set_output(QString text)
 {
     output_->setPlainText(text);
+}
+
+void IOBox::reset_input()
+{
+    input_->clear();
+    input_->setPlaceholderText(INPUT_PLACEHOLDER);
+}
+
+QString IOBox::get_input()
+{
+    return input_->text();
 }

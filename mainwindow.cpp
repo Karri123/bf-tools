@@ -87,6 +87,12 @@ MainWindow::MainWindow(QWidget *parent):
                                       on_debugger_updated(state);
                                   });
 
+    connect(io_box_, &IOBox::input_submitted,
+            this, [this](const QString& input)
+            {
+                debugger_.provide_input(input.toStdString());
+            });
+
 }
 
 MainWindow::~MainWindow()
@@ -96,6 +102,14 @@ MainWindow::~MainWindow()
 
 void MainWindow::instructions_per_sec()
 {
+    State state =  debugger_.get_state();
+    if (state == Finished || state == Waiting)
+    {
+        button_auto_steps_->setText("Run");
+        timer_->stop();
+        return;
+    }
+
     if (timer_->isActive())
     {
         button_auto_steps_->setText("Run");
@@ -114,7 +128,6 @@ void MainWindow::on_debugger_updated(State state)
     if (state == Finished || state == Waiting)
     {
         instructions_per_sec();
-        timer_->stop();
     }
 
     program_info_->set_status_info(state);
