@@ -8,5 +8,6 @@
         <file>loop.svg</file>
         <file>mouse.svg</file>
         <file>play.svg</file>
+        <file>undo.svg</file>
     </qresource>
 </RCC>
