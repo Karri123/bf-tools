@@ -11,6 +11,7 @@
 const QString IOBOX_ICON = ":/icons/terminal.svg";
 const QString IOBOX_LABEL = "I/O";
 const QString INPUT_PLACEHOLDER = "Input (byte)";
+const QString OUTPUT_PLACEHOLDER = "Output";
 
 class IOBox: public QWidget
 {

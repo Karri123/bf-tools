@@ -48,8 +48,8 @@ private:
     QSpinBox* steps_per_sec_ = new QSpinBox();
 
     IOBox* io_box_ = new IOBox();
-
-    void instructions_per_sec();
+    bool auto_running_ = false;
+    void toggle_run();
     void on_file_updated(const QString& source);
     void on_debugger_updated(State state);
 };

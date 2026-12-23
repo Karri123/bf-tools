@@ -16,13 +16,9 @@ void Debugger::set_update_callback(std::function<void(State)> callback)
     update_callback_ = std::move(callback);
 }
 
-void Debugger::step(bool input_submitted)
+void Debugger::step()
 {
-    State state = processor_.step(input_, output_, input_submitted);
-    if (state == Finished || state == Waiting)
-    {
-        return;
-    }
+    State state = processor_.step(input_, output_, true);
 
     if (update_callback_)
     {
@@ -49,6 +45,8 @@ void Debugger::reset()
 {
     output_.str("");
     output_.clear();
+    input_.str("");
+    input_.clear();
     processor_.reset();
     update_callback_(processor_.get_state());
 }

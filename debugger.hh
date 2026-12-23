@@ -15,7 +15,7 @@ public:
     virtual ~Debugger();
     State get_state();
     void set_update_callback(std::function<void(State)> callback);
-    void step(bool input_submitted = false);
+    void step();
     void set_program(Brainfuck brainfuck);
     void reset();
     void provide_input(const string& input);

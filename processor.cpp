@@ -111,8 +111,13 @@ State Processor::step(istream& in, ostream& out, bool input_buffered)
         return state_;
     }
 
-    if (current_operation_ == Waiting && !input_buffered)
+    auto& operation = program_.at(current_operation_);
+
+    if (input_buffered &&
+        operation.type == Instruction::Input &&
+        in.rdbuf()->in_avail() == 0)
     {
+        state_ = Waiting;
         return state_;
     }
 
@@ -128,6 +133,7 @@ State Processor::step(istream& in, ostream& out, bool input_buffered)
 
 bool Processor::load(Brainfuck program)
 {
+    program_.clear();
     reset();
     for (auto& operation : program.get_program())
     {

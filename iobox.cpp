@@ -18,6 +18,7 @@ IOBox::IOBox(QWidget* parent): QWidget(parent)
 
     output_->setReadOnly(true);
     output_->setMaximumHeight(150);
+    output_->setPlaceholderText(OUTPUT_PLACEHOLDER);
 
     input_->setPlaceholderText(INPUT_PLACEHOLDER);
 
@@ -30,7 +31,7 @@ IOBox::IOBox(QWidget* parent): QWidget(parent)
     connect(input_, &QLineEdit::returnPressed,
             this, [this]()
             {
-                emit input_submitted(input_->text() + "\n");
+                emit input_submitted(input_->text());
                 reset_input();
             });
 }

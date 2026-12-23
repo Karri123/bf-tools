@@ -68,7 +68,7 @@ MainWindow::MainWindow(QWidget *parent):
     connect(button_auto_steps_, &QPushButton::clicked,
             this, [this]()
             {
-                instructions_per_sec();
+                toggle_run();
             });
 
     connect(button_step_, &QPushButton::clicked,
@@ -91,6 +91,10 @@ MainWindow::MainWindow(QWidget *parent):
             this, [this](const QString& input)
             {
                 debugger_.provide_input(input.toStdString());
+            if (auto_running_)
+            {
+                timer_->start();
+            }
             });
 
 }
@@ -100,34 +104,39 @@ MainWindow::~MainWindow()
     delete ui;
 }
 
-void MainWindow::instructions_per_sec()
+void MainWindow::toggle_run()
 {
-    State state =  debugger_.get_state();
-    if (state == Finished || state == Waiting)
+    if (debugger_.get_state() == Finished)
     {
-        button_auto_steps_->setText("Run");
-        timer_->stop();
         return;
     }
 
-    if (timer_->isActive())
+    auto_running_ = !auto_running_;
+
+    if (auto_running_)
+    {
+        button_auto_steps_->setText("Pause");
+        timer_->start();
+    }
+    else
     {
         button_auto_steps_->setText("Run");
+        timer_->stop();
         program_info_->set_status_info(Paused);
-        timer_->stop();
-        return;
     }
-
-    button_auto_steps_->setText("Pause");
-    program_info_->set_status_info(Running);
-    timer_->start();
 }
 
 void MainWindow::on_debugger_updated(State state)
 {
-    if (state == Finished || state == Waiting)
+    if (state == Finished)
     {
-        instructions_per_sec();
+        auto_running_ = false;
+        timer_->stop();
+        button_auto_steps_->setText("Run");
+    }
+    else if (state == Waiting)
+    {
+        timer_->stop();
     }
 
     program_info_->set_status_info(state);
