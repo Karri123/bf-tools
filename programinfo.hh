@@ -11,7 +11,7 @@
 using namespace std;
 
 const QString PROGRAM_INFO_TEXT = "Program Info";
-const QStyle::StandardPixmap PROGRAM_INFO_ICON = QStyle::SP_MessageBoxInformation;
+const QString PROGRAM_INFO_ICON = ":/icons/info.svg";
 
 const map<State, string> STATUS_COLORS = {
     {Idle,     "gray"},

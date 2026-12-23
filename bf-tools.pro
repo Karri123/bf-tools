@@ -10,6 +10,7 @@ SOURCES += \
         codeeditor.cpp \
         compiler.cpp \
         debugger.cpp \
+        executioninfo.cpp \
         inforow.cpp \
         infowidget.cpp \
         interpreter.cpp \
@@ -27,6 +28,7 @@ HEADERS += \
     codeeditor.hh \
     compiler.hh \
     debugger.hh \
+    executioninfo.hh \
     inforow.hh \
     infowidget.hh \
     interpreter.hh \

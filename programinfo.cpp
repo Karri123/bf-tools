@@ -11,7 +11,7 @@ ProgramInfo::ProgramInfo(QWidget* parent): QWidget(parent)
     layout->addWidget(box);
 
     box->set_label(PROGRAM_INFO_TEXT);
-    box->set_icon(style()->standardIcon(PROGRAM_INFO_ICON).pixmap(20, 20));
+    box->set_icon((QIcon(PROGRAM_INFO_ICON).pixmap(20, 20)));
 
     QVBoxLayout* contents = new QVBoxLayout();
     box->set_layout(contents);

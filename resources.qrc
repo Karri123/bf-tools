@@ -1,5 +1,12 @@
 <RCC>
     <qresource prefix="/icons">
         <file>terminal.svg</file>
+        <file>code.svg</file>
+        <file>function.svg</file>
+        <file>info.svg</file>
+        <file>layers.svg</file>
+        <file>loop.svg</file>
+        <file>mouse.svg</file>
+        <file>play.svg</file>
     </qresource>
 </RCC>

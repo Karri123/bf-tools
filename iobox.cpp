@@ -22,11 +22,8 @@ IOBox::IOBox(QWidget* parent): QWidget(parent)
 
     input_->setPlaceholderText(INPUT_PLACEHOLDER);
 
-    QHBoxLayout* horizontal = new QHBoxLayout();
-    contents->addLayout(horizontal);
-
-    horizontal->addWidget(output_);
-    horizontal->addWidget(input_);
+    contents->addWidget(output_);
+    contents->addWidget(input_);
 
     connect(input_, &QLineEdit::returnPressed,
             this, [this]()

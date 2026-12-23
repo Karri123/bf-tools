@@ -18,26 +18,29 @@ MainWindow::MainWindow(QWidget *parent):
     QHBoxLayout* layout = new QHBoxLayout(ui->centralwidget);
     QVBoxLayout* left_panel = new QVBoxLayout();
     QVBoxLayout* right_panel = new QVBoxLayout();
-    layout->addLayout(left_panel);
-    layout->addLayout(right_panel);
+    layout->addLayout(left_panel, 2);
+    layout->addLayout(right_panel, 3);
 
     left_panel->addWidget(editor_);
-    left_panel->addWidget(io_box_);
-    right_panel->addWidget(program_info_);
+    QHBoxLayout* left_bottom = new QHBoxLayout();
+    left_bottom->addWidget(io_box_);
+    left_bottom->addWidget(program_info_);
+    left_panel->addLayout(left_bottom);
 
     QHBoxLayout* controls = new QHBoxLayout();
+    right_panel->addWidget(execution_info_);
     right_panel->addLayout(controls);
 
     button_reset_->setText("Reset");
-    button_reset_->setIcon(style()->standardIcon(BUTTON_RESET_ICON).pixmap(20, 20));
+    button_reset_->setIcon(QIcon(BUTTON_RESET_ICON).pixmap(20, 20));
     controls->addWidget(button_reset_);
 
     button_step_->setText("Step");
-    button_step_->setIcon(style()->standardIcon(BUTTON_STEP_ICON).pixmap(20, 20));
+    button_step_->setIcon(QIcon(BUTTON_STEP_ICON).pixmap(20, 20));
     controls->addWidget(button_step_);
 
     button_auto_steps_->setText("Run");
-    button_auto_steps_->setIcon(style()->standardIcon(BUTTON_STEP_ICON).pixmap(20, 20));
+    button_auto_steps_->setIcon(QIcon(BUTTON_AUTO_ICON).pixmap(20, 20));
     controls->addWidget(button_auto_steps_);
 
     steps_per_sec_->setRange(1, 100);
@@ -128,6 +131,8 @@ void MainWindow::toggle_run()
 
 void MainWindow::on_debugger_updated(State state)
 {
+    editor_->setReadOnly(state != Idle);
+
     if (state == Finished)
     {
         auto_running_ = false;

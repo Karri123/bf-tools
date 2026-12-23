@@ -22,6 +22,7 @@ InfoWidget::InfoWidget(QWidget* parent): QWidget(parent)
     status_.setFont(font);
 
     set_style_sheet(DEFAULT_STYLE_SHEET);
+    setSizePolicy(QSizePolicy::Preferred, QSizePolicy::Fixed);
 }
 
 void InfoWidget::set_style_sheet(string style_sheet)

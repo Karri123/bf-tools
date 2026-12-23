@@ -14,11 +14,13 @@
 #include "iobox.hh"
 #include <QSpinBox>
 #include <QTimer>
+#include "executioninfo.hh"
 
 
 const QString WINDOW_TITLE = "BF Tools";
-const QStyle::StandardPixmap BUTTON_STEP_ICON = QStyle::SP_MediaPlay;
-const QStyle::StandardPixmap BUTTON_RESET_ICON = QStyle::SP_BrowserReload;
+const QString BUTTON_STEP_ICON = ":/icons/play.svg";
+const QString BUTTON_RESET_ICON = ":/icons/reset.svg";
+const QString BUTTON_AUTO_ICON = ":/icons/loop.svg";
 
 namespace Ui {
 class MainWindow;
@@ -40,6 +42,7 @@ private:
     Brainfuck brainfuck_ = Brainfuck();
     QTimer* timer_ = new QTimer();
 
+    ExecutionInfo* execution_info_ = new ExecutionInfo();
     CodeEditor* editor_ = new CodeEditor();
     ProgramInfo* program_info_ = new ProgramInfo();
     QPushButton* button_reset_ = new QPushButton();
