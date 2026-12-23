@@ -41,6 +41,7 @@ void Debugger::reset()
     output_.str("");
     output_.clear();
     processor_.reset();
+    update_callback_(processor_.get_state());
 }
 
 State Debugger::get_state()

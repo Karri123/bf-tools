@@ -140,7 +140,6 @@ bool Processor::load(Brainfuck program)
 void Processor::reset()
 {
     state_ = Idle;
-    program_.clear();
     data_pointer_ = 0;
     current_operation_ = 0;
     cells_ = vector<uint8_t>(CELL_COUNT, 0);

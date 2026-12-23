@@ -1,6 +1,7 @@
 #include "iobox.hh"
 #include <QStyle>
 #include "labelbox.hh"
+#include <QHBoxLayout>
 
 IOBox::IOBox(QWidget* parent): QWidget(parent)
 {
@@ -18,7 +19,10 @@ IOBox::IOBox(QWidget* parent): QWidget(parent)
     output_box_->setReadOnly(true);
     output_box_->setMaximumHeight(150);
 
-    contents->addWidget(output_box_);
+    QHBoxLayout* horizontal = new QHBoxLayout();
+    contents->addLayout(horizontal);
+    horizontal->addWidget(output_box_);
+    horizontal->addWidget(input_box_);
 }
 
 IOBox::~IOBox()

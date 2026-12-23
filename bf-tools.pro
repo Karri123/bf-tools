@@ -12,6 +12,7 @@ SOURCES += \
         debugger.cpp \
         inforow.cpp \
         infowidget.cpp \
+        inputbox.cpp \
         interpreter.cpp \
         iobox.cpp \
         labelbox.cpp \
@@ -30,6 +31,7 @@ HEADERS += \
     infopoint.hh \
     inforow.hh \
     infowidget.hh \
+    inputbox.hh \
     interpreter.hh \
     iobox.hh \
     labelbox.hh \

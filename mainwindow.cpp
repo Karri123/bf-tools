@@ -3,7 +3,6 @@
 #include "codeeditor.hh"
 #include <QVBoxLayout>
 #include "programinfo.hh"
-
 #include <QStyle>
 #include <QIcon>
 
@@ -28,6 +27,10 @@ MainWindow::MainWindow(QWidget *parent):
 
     QHBoxLayout* controls = new QHBoxLayout();
     right_panel->addLayout(controls);
+
+    button_reset_->setText("Reset");
+    button_reset_->setIcon(style()->standardIcon(BUTTON_RESET_ICON).pixmap(20, 20));
+    controls->addWidget(button_reset_);
 
     button_step_->setText("Step");
     button_step_->setIcon(style()->standardIcon(BUTTON_STEP_ICON).pixmap(20, 20));
@@ -54,6 +57,12 @@ MainWindow::MainWindow(QWidget *parent):
     connect(timer_, &QTimer::timeout, this, [this]()
             {
                 debugger_.step();
+            });
+
+    connect(button_reset_, &QPushButton::clicked,
+            this, [this]()
+            {
+                debugger_.reset();
             });
 
     connect(button_auto_steps_, &QPushButton::clicked,
@@ -104,7 +113,7 @@ void MainWindow::on_debugger_updated(State state)
 {
     if (state == Finished || state == Waiting)
     {
-        timer_->stop();
+        instructions_per_sec();
     }
 
     program_info_->set_status_info(state);

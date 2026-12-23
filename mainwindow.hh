@@ -15,8 +15,10 @@
 #include <QSpinBox>
 #include <QTimer>
 
+
 const QString WINDOW_TITLE = "BF Tools";
 const QStyle::StandardPixmap BUTTON_STEP_ICON = QStyle::SP_MediaPlay;
+const QStyle::StandardPixmap BUTTON_RESET_ICON = QStyle::SP_BrowserReload;
 
 namespace Ui {
 class MainWindow;
@@ -40,6 +42,7 @@ private:
 
     CodeEditor* editor_ = new CodeEditor();
     ProgramInfo* program_info_ = new ProgramInfo();
+    QPushButton* button_reset_ = new QPushButton();
     QPushButton* button_step_ = new QPushButton();
     QPushButton* button_auto_steps_ = new QPushButton();
     QSpinBox* steps_per_sec_ = new QSpinBox();

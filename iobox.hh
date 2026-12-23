@@ -5,6 +5,7 @@
 #include <QWidget>
 #include <QIcon>
 #include <QPlainTextEdit>
+#include <inputbox.hh>
 
 const QString IOBOX_ICON = ":/icons/terminal.svg";
 const QString IOBOX_LABEL = "I/O";
@@ -17,6 +18,7 @@ public:
     void set_output(QString text);
 private:
     QPlainTextEdit* output_box_ = new QPlainTextEdit();
+    InputBox* input_box_ = new InputBox();
 };
 
 #endif // IOBOX_H
