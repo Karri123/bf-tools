@@ -41,6 +41,7 @@ IOBox::~IOBox()
 void IOBox::set_output(QString text)
 {
     output_->setPlainText(text);
+    output_->moveCursor(QTextCursor::End);
 }
 
 void IOBox::reset_input()
