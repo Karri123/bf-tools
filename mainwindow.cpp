@@ -18,6 +18,7 @@ MainWindow::MainWindow(QWidget *parent):
     this->setWindowTitle(WINDOW_TITLE);
     resize(1280, 720);
     setMinimumSize(1280, 720);
+    this->setWindowIcon(QIcon(APP_ICON));
 
     QHBoxLayout* layout = new QHBoxLayout(ui->centralwidget);
     QVBoxLayout* left_panel = new QVBoxLayout();

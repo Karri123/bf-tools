@@ -32,6 +32,7 @@ const QString WINDOW_TITLE = "BF Tools";
 const QString BUTTON_STEP_ICON = ":/icons/play.svg";
 const QString BUTTON_RESET_ICON = ":/icons/undo.svg";
 const QString BUTTON_AUTO_ICON = ":/icons/loop.svg";
+const QString APP_ICON = ":/icons/brain2.svg";
 
 namespace Ui {
 class MainWindow;

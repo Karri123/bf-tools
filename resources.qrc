@@ -11,5 +11,6 @@
         <file>undo.svg</file>
         <file>calculator.svg</file>
         <file>brain.svg</file>
+        <file>brain2.svg</file>
     </qresource>
 </RCC>
