@@ -9,5 +9,7 @@
         <file>mouse.svg</file>
         <file>play.svg</file>
         <file>undo.svg</file>
+        <file>calculator.svg</file>
+        <file>brain.svg</file>
     </qresource>
 </RCC>

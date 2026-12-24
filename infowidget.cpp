@@ -11,7 +11,7 @@ InfoWidget::InfoWidget(QWidget* parent): QWidget(parent)
     vertical->addWidget(&status_);
     vertical->addStretch();
 
-    horizontal->setContentsMargins(0, 0, 0, 0);
+    horizontal->setContentsMargins(12, 12, 12, 12);
     horizontal->setSpacing(6);
     horizontal->addWidget(&icon_, 0, Qt::AlignTop);
     horizontal->addLayout(vertical);

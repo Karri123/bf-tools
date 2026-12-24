@@ -13,7 +13,6 @@ using namespace std;
 
 constexpr int STATUS_FONT_SIZE = 18;
 const string DEFAULT_STYLE_SHEET = R"CODE(
-background-color: #090b21;
 border-radius: 8px;
 color: white;
 )CODE";

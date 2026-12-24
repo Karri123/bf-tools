@@ -11,9 +11,9 @@ const QString INSTRUCTION_PTR_LABEL = "Instruction pointer";
 const QString DATA_PTR_LABEL = "Data pointer";
 const QString STEPS_LABEL = "Operation count";
 
-const QString DATA_PTR_ICON = ":/icons/code.svg";
-const QString INSTRUCTION_PTR_ICON = ":/icons/mouse.svg";
-const QString INSTRUCTION_ICON = ":/icons/function.svg";
+const QString DATA_PTR_ICON = ":/icons/mouse.svg";
+const QString INSTRUCTION_PTR_ICON = ":/icons/code.svg";
+const QString INSTRUCTION_ICON = ":/icons/brain.svg";
 const QString STEPS_ICON = ":/icons/layers.svg";
 
 
