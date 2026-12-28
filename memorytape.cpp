@@ -10,6 +10,7 @@ MemoryTape::MemoryTape(QWidget* parent): QWidget(parent)
     auto* box = new LabelBox();
     layout->setContentsMargins(0, 0, 0, 0);
     layout->addWidget(box);
+    setSizePolicy(QSizePolicy::Preferred, QSizePolicy::Fixed);
 
     box->set_label(MEMORY_TAPE_TEXT);
     box->set_icon(MEMORY_TAPE_ICON);

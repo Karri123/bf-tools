@@ -32,12 +32,11 @@ MainWindow::MainWindow(QWidget *parent):
     left_bottom->addWidget(program_info_);
     left_panel->addLayout(left_bottom);
 
-    right_panel->addWidget(memory_tape_);
-
     QHBoxLayout* controls = new QHBoxLayout();
-    right_panel->addWidget(execution_info_);
-    right_panel->addLayout(controls);
-
+    right_panel->addLayout(controls, Qt::AlignTop);
+    right_panel->addWidget(memory_tape_, Qt::AlignTop);
+    right_panel->addWidget(execution_info_, Qt::AlignTop);
+    right_panel->setAlignment(Qt::AlignTop);
 
     button_reset_->setText("Reset");
     button_reset_->setIcon(QIcon(BUTTON_RESET_ICON).pixmap(20, 20));
@@ -146,15 +145,11 @@ void MainWindow::update_memory_tape()
     int cell_number = data_ptr - CELLS_VISIBLE / 2;
     for (size_t ii = 0; ii < CELLS_VISIBLE; ii++)
     {
-        // copy pasted magic number logic HEHEHEHEHE
-        int cell_number_fixed = cell_number % 30000;
-        if (cell_number < 0)
-        {
-            cell_number_fixed = 30000 + cell_number_fixed;
-        }
+        size_t idx = (data_ptr + CELL_COUNT - CELLS_VISIBLE / 2 + ii) % CELL_COUNT;
 
-        uint8_t value = debugger_.get_cell(cell_number_fixed);
+        uint8_t value = debugger_.get_cell(idx);
         memory_tape_->set_cell(ii, value);
+        cell_number++;
     }
 }
 
