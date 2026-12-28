@@ -18,6 +18,8 @@ SOURCES += \
         labelbox.cpp \
         main.cpp \
         mainwindow.cpp \
+        memorycell.cpp \
+        memorytape.cpp \
         processor.cpp \
         programinfo.cpp \
         tempfile.cpp
@@ -36,6 +38,8 @@ HEADERS += \
     labelbox.hh \
     linenumberarea.hh \
     mainwindow.hh \
+    memorycell.hh \
+    memorytape.hh \
     processor.hh \
     programinfo.hh \
     tempfile.hh

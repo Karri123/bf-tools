@@ -15,6 +15,7 @@
 #include <QSpinBox>
 #include <QTimer>
 #include "executioninfo.hh"
+#include "memorytape.hh"
 
 
 const map<Instruction, string> INSTRUCTION_STRING = {
@@ -61,12 +62,14 @@ private:
     QPushButton* button_step_ = new QPushButton();
     QPushButton* button_auto_steps_ = new QPushButton();
     QSpinBox* steps_per_sec_ = new QSpinBox();
+    MemoryTape* memory_tape_ = new MemoryTape();
 
     IOBox* io_box_ = new IOBox();
     bool auto_running_ = false;
     void toggle_run();
     void on_file_updated(const QString& source);
     void on_debugger_updated(State state);
+    void update_memory_tape();
 };
 
 #endif // MAINWINDOW_HH

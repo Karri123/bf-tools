@@ -24,6 +24,7 @@ public:
     size_t get_data_ptr();
     size_t get_operations();
     size_t get_instruction_ptr();
+    uint8_t get_cell(size_t idx);
 private:
     stringstream input_;
     ostringstream output_;

@@ -26,6 +26,11 @@ void Debugger::step()
     }
 }
 
+uint8_t Debugger::get_cell(size_t idx)
+{
+    return processor_.get_cell(idx);
+}
+
 string Debugger::get_output()
 {
     return output_.str();

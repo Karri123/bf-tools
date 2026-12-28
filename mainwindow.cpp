@@ -32,9 +32,12 @@ MainWindow::MainWindow(QWidget *parent):
     left_bottom->addWidget(program_info_);
     left_panel->addLayout(left_bottom);
 
+    right_panel->addWidget(memory_tape_);
+
     QHBoxLayout* controls = new QHBoxLayout();
     right_panel->addWidget(execution_info_);
     right_panel->addLayout(controls);
+
 
     button_reset_->setText("Reset");
     button_reset_->setIcon(QIcon(BUTTON_RESET_ICON).pixmap(20, 20));
@@ -135,6 +138,26 @@ void MainWindow::toggle_run()
     }
 }
 
+void MainWindow::update_memory_tape()
+{
+    size_t data_ptr = debugger_.get_data_ptr();
+    memory_tape_->set_data_ptr(data_ptr);
+
+    int cell_number = data_ptr - CELLS_VISIBLE / 2;
+    for (size_t ii = 0; ii < CELLS_VISIBLE; ii++)
+    {
+        // copy pasted magic number logic HEHEHEHEHE
+        int cell_number_fixed = cell_number % 30000;
+        if (cell_number < 0)
+        {
+            cell_number_fixed = 30000 + cell_number_fixed;
+        }
+
+        uint8_t value = debugger_.get_cell(cell_number_fixed);
+        memory_tape_->set_cell(ii, value);
+    }
+}
+
 void MainWindow::on_debugger_updated(State state)
 {
     editor_->setReadOnly(state != Idle);
@@ -150,9 +173,10 @@ void MainWindow::on_debugger_updated(State state)
         timer_->stop();
     }
 
+    update_memory_tape();
+
     program_info_->set_status_info(state);
     optional<Operation> operation = debugger_.get_current_operation();
-
 
     size_t data_ptr = debugger_.get_data_ptr();
     size_t instruction_ptr = debugger_.get_instruction_ptr();
