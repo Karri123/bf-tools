@@ -19,7 +19,6 @@ ICTest::~ICTest()
 
 optional<string> ICTest::run_compiled()
 {
-    cout << "hello" << endl;
     char temp[] = "/tmp/bf-test-XXXXXX";
 
     if (!mkdtemp(temp))
@@ -36,7 +35,6 @@ optional<string> ICTest::run_compiled()
         filesystem::remove_all(temp);
         return nullopt;
     }
-    cout << "hello2" << endl;
 
     FILE* pipe = popen(path.c_str(), "r");
 
@@ -49,12 +47,10 @@ optional<string> ICTest::run_compiled()
     string result;
     char buffer[1024];
     size_t count;
-    cout << "hello3" << endl;
     while ((count = fread(buffer, 1, sizeof(buffer), pipe)) > 0)
     {
         result.append(buffer, count);
     }
-    cout << "hello4" << endl;
     bool read_error = ferror(pipe);
     int status = pclose(pipe);
 
@@ -71,7 +67,6 @@ optional<string> ICTest::run_compiled()
         return nullopt;
     }
 
-    cout << "hello5" << endl;
     return result;
 }
 

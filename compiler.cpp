@@ -57,12 +57,14 @@ shared_ptr<string> Compiler::build_instruction(size_t consecutive,
     return instruction;
 }
 
-pair<size_t, shared_ptr<string>> Compiler::get_inner(Operation operation,
-                                           shared_ptr<vector<Operation>> program)
+pair<size_t, shared_ptr<string>> Compiler::get_inner(
+    size_t idx,
+    shared_ptr<vector<Operation>> program)
 {
-    size_t idx = operation.idx;
-    size_t matching = operation.matching_bracket.value();
-    shared_ptr<string> inner = compile_block(idx + 1, matching - 1, program);
+    size_t matching = program->at(idx).matching_bracket.value();
+
+    auto inner = compile_block(idx + 1, matching - 1, program);
+
     if (!inner)
     {
         return {idx, nullptr};
@@ -102,7 +104,7 @@ shared_ptr<string> Compiler::compile_block(size_t idx,
 
         if (instruction == LoopStart)
         {
-            auto inner = get_inner(operation, program);
+            auto inner = get_inner(idx, program);
             *block += *inner.second;
             idx = inner.first;
         }

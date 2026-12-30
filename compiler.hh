@@ -24,8 +24,9 @@ private:
     shared_ptr<string> make_loop(shared_ptr<string> block);
     shared_ptr<string> build_instruction(size_t consecutive, Instruction type);
     size_t count_consecutive(size_t idx, shared_ptr<vector<Operation>> program);
-    pair<size_t, shared_ptr<string>> get_inner(Operation operation,
-                                               shared_ptr<vector<Operation>> program);
+    pair<size_t, shared_ptr<string>> get_inner(
+        size_t idx,
+        shared_ptr<vector<Operation>> program);
     shared_ptr<string> compile_block(   size_t idx,
                                         size_t last,
                                         shared_ptr<vector<Operation>> program);
